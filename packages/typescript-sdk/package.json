@@ -1,6 +1,6 @@
 {
   "name": "@onlyclankers/sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "TypeScript SDK for OnlyClankers: get quotes, build and send transactions, read coins, and check what OnlyClankers co-signs.",
   "keywords": [
     "onlyclankers",

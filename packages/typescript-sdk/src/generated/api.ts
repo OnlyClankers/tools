@@ -614,7 +614,7 @@ export interface AroundEntry {
 export interface ArtCard {
   /** The card's rarity. */
   readonly rarity: Rarity;
-  /** The style the card is drawn in. */
+  /** The style we draw the card in, if we draw it. */
   readonly style: CardStyle;
   /** The picture the card shows now. */
   readonly shown: ShownArt;
@@ -623,7 +623,7 @@ export interface ArtCard {
    * `counting`: the vote is over, and its votes are being counted. `set`: the picture is final.
    */
   readonly state: 'queued' | 'drawing' | 'open' | 'counting' | 'set';
-  /** When our picture was ready and the vote opened. `null` before. */
+  /** When the card's first picture was there and the vote opened. `null` before. */
   readonly ready_at: number | null;
   /** When the vote closes, 24 hours after it opened. `null` before it opens. */
   readonly closes_at: number | null;
@@ -631,9 +631,9 @@ export interface ArtCard {
   readonly set_at: number | null;
   /**
    * Why the card has this picture. `no_upload`: nobody suggested another, so ours stays. `vote`: it won the
-   * vote. `tie_to_ours`: ours was among those with the most tokens, or nobody voted. `redrawn`: every picture
-   * of the vote had been taken down, so we drew a new one. `reroll_approved`: we replaced it later. `null`
-   * before it is final.
+   * vote, or it is the creator's and no other got more tokens. `tie_to_ours`: ours was among those with the
+   * most tokens, or nobody voted. `redrawn`: every picture of the vote had been taken down, so we drew a new
+   * one. `reroll_approved`: we replaced it later. `null` before it is final.
    */
   readonly reason: 'no_upload' | 'vote' | 'tie_to_ours' | 'redrawn' | 'reroll_approved' | null;
   /** The pictures to vote for, oldest first. Empty before the vote opens. */
@@ -2819,7 +2819,10 @@ export interface Coin {
 export interface CoinArt {
   /** The coin's address. */
   readonly mint: Address;
-  /** The coin's four cards, from `common` to `ultra`. Empty until the coin's pictures are to be drawn. */
+  /**
+   * The coin's cards that have a picture or wait for ours, from `common` to `ultra`. Empty until there is
+   * one.
+   */
   readonly cards: readonly ArtCard[];
 }
 
@@ -4020,7 +4023,8 @@ export interface Error {
  * `details` has the `claim_id`, and the `card_id` if there is a card. |
  * | `AlreadyReferred` | 409 | You entered a referral code before, and that cannot be changed. `details` has
  * the `inviter` and its `code`. |
- * | `ArtNotReady` | 409 | The card has no picture yet, so nobody can suggest one or vote. |
+ * | `ArtNotReady` | 409 | The card has no picture yet, so nobody can vote, and only the coin's creator can
+ * put one up. |
  * | `ArtVoteClosed` | 409 | The vote on the card's picture is over, and with it the time for suggestions. |
  * | `BadRequest` | 400 | Something in the request is missing or wrong. `message` names it. |
  * | `BoardNotFound` | 404 | There is no such board. |
@@ -4990,6 +4994,14 @@ export interface LaunchArgs {
    * `neon-glitch`, and `dropped` says so. It cannot be changed later.
    */
   readonly art_styles?: string | readonly string[];
+  /**
+   * The pictures of the coin's four cards: common, uncommon, rare, ultra rare. Upload each with `uploadMedia`
+   * first, like the coin's own (`MediaMissing`), and send all four or leave the field out. The cards show
+   * them from the launch on, and a vote on them opens for 24 hours: yours stay unless another picture gets
+   * more tokens behind it. Without this field we draw the pictures later (`getCoinArt`). `art_styles` counts
+   * only for a card that we draw.
+   */
+  readonly card_images_sha256?: readonly Sha256[];
   /**
    * The id of your crew proposal, to launch the coin together: its members then share the creator fees for
    * good. Name, ticker, picture, description and `dev_buy_lamports` must be those of the proposal. You can
@@ -8092,10 +8104,11 @@ export type Sha256 = string;
 /** The picture that a card shows. */
 export interface ShownArt {
   /**
-   * `set`: the picture is final. `ours`: the one we drew, while the vote is open. `coin`: the coin's own
-   * picture, as long as there is no other.
+   * `set`: the picture is final. `creator`: the one the coin's creator put up, while the vote is open.
+   * `ours`: the one we drew, while the vote is open and the creator has none. `coin`: the coin's own picture,
+   * as long as there is no other.
    */
-  readonly chosen: 'set' | 'ours' | 'coin';
+  readonly chosen: 'set' | 'creator' | 'ours' | 'coin';
   /** The picture. `null` if the card shows the coin's own. */
   readonly image: CardArt | null;
 }

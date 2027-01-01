@@ -137,6 +137,12 @@ export interface LaunchOrder {
   readonly imageSha256: string;
   readonly descriptionSha256: string;
   /**
+   * The pictures of the coin's four cards, also from `uploadMedia`: common, uncommon, rare and ultra rare. The cards
+   * show them from the launch on, until a vote of the coin's holders puts another in their place. If you leave them
+   * out, OnlyClankers draws pictures later.
+   */
+  readonly cardImagesSha256?: readonly [string, string, string, string] | undefined;
+  /**
    * One to three, such as `frog`. You cannot change them later. Give none that is wrong: if one is reported and
    * OnlyClankers finds it wrong, the coin's creator fees go to its pool from then on, also those not claimed yet.
    */
@@ -156,6 +162,7 @@ const ORDER_FIELDS = [
   'ticker',
   'imageSha256',
   'descriptionSha256',
+  'cardImagesSha256',
   'tags',
   'devBuy',
   'crew',
@@ -178,10 +185,12 @@ export async function launchCoin(
 ): Promise<Confirmed & { readonly mint: Address }> {
   // A coin cannot be changed any more, so nothing that you meant to give it may be ignored.
   assertOptions('a launch', order, ORDER_FIELDS);
-  const { name, ticker, imageSha256, descriptionSha256, tags, devBuy, crew, textArt, artStyles } = order;
+  const { name, ticker, imageSha256, descriptionSha256, cardImagesSha256, tags, devBuy, crew, textArt, artStyles } =
+    order;
   if (crew !== undefined && typeof crew.proposalId !== 'string') {
     throw new SdkError('InvalidArgument', '`crew` needs a `proposalId`');
   }
+  if (cardImagesSha256 !== undefined) assertCardImages(cardImagesSha256);
   const { lamportsIn, minTokensOut } = devBuy ?? { lamportsIn: 0n, minTokensOut: 0n };
   const request: TestRequest = {
     purpose: 'launch',
@@ -192,6 +201,7 @@ export async function launchCoin(
     ticker,
     image_sha256: imageSha256,
     description_sha256: descriptionSha256,
+    card_images_sha256: cardImagesSha256,
     dev_buy_lamports: String(lamportsIn),
     min_dev_buy_tokens: String(minTokensOut),
     tags,
@@ -201,6 +211,14 @@ export async function launchCoin(
   });
   if (mint === undefined) throw new Error('a checked launch always has a mint');
   return { signature, slot, networkFeeLamports, mint };
+}
+
+/** A program in JavaScript can give any list. */
+function assertCardImages(images: readonly string[]): void {
+  const isHash = (image: unknown): boolean => typeof image === 'string' && /^[0-9a-f]{64}$/.test(image);
+  if (Array.isArray(images) && images.length === 4 && images.every(isHash)) return;
+  const needed = 'the `sha256` of four uploaded pictures, for the cards common, uncommon, rare and ultra rare';
+  throw new SdkError('InvalidArgument', `\`cardImagesSha256\` needs ${needed}`);
 }
 
 /** The requests that take a test. */

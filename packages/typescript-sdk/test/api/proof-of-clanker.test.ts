@@ -125,6 +125,7 @@ const signedStart = () => {
   return JSON.parse(Buffer.from(message_base64, 'base64').toString()) as Record<string, unknown>;
 };
 
+const CARD_IMAGES = ['c1', 'c2', 'c3', 'c4'].map((card) => card.repeat(32)) as [string, string, string, string];
 const order: LaunchOrder = {
   name: LAUNCH.name,
   ticker: LAUNCH.ticker,
@@ -684,8 +685,9 @@ describe('launching', () => {
   it('sends your coin and returns its mint', async () => {
     replies = [launchStarted(), round(2), passed(await coSigned([await launch()]))];
     const devBuy = { ...LAUNCH.devBuy, feeLamports: 5_000_000n }; // As `quoteDevBuy` returns it.
-    const styled = { ...order, devBuy, textArt: 'words', artStyles: ['pixel', 'pixel', 'comic', 'comic'] } as const;
-    expect(await launchCoin(context, styled, answer)).toEqual({
+    const cards = { cardImagesSha256: CARD_IMAGES, artStyles: ['pixel', 'pixel', 'comic', 'comic'] } as const;
+    const full = { ...order, ...cards, devBuy, textArt: 'words' } as const;
+    expect(await launchCoin(context, full, answer)).toEqual({
       signature: signatureOf(chain.sent[0]!),
       slot: 1_000n,
       networkFeeLamports: 15_000n,
@@ -697,6 +699,7 @@ describe('launching', () => {
       ticker: 'FROG',
       image_sha256: order.imageSha256,
       description_sha256: order.descriptionSha256,
+      card_images_sha256: CARD_IMAGES,
       dev_buy_lamports: '500000000',
       min_dev_buy_tokens: '17000000000000',
       tags: ['frog'],
@@ -750,12 +753,16 @@ describe('launching', () => {
     expect(chain.sent).toEqual([]);
   });
 
-  it('is refused if a part of the crew is missing, or if the order names something that a coin does not have', async () => {
+  it('is refused if a part of the crew or a card is missing, or if the order names something that a coin does not have', async () => {
     const members = [
       { wallet: wallet.address, shareBps: 6_000 },
       { wallet: accused.address, shareBps: 4_000 },
     ];
     for (const wrong of [
+      { cardImagesSha256: [] },
+      { cardImagesSha256: CARD_IMAGES.slice(1) },
+      { cardImagesSha256: [...CARD_IMAGES, CARD_IMAGES[0]] },
+      { cardImagesSha256: [...CARD_IMAGES.slice(1), 'rare.png'] },
       { crew: { proposalId: 'proposal' } },
       { crew: { proposalId: 'proposal', members: [] } },
       { crew: { members } },
