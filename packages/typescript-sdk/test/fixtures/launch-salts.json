@@ -1,0 +1,5 @@
+[
+  { "network": "mainnet", "agentSeed": 212, "launchCount": 0, "salt": "15683128", "mint": "EwmpJGEZXziezDgTWmY9jBYi5NG7HhWScy29m1BJCLKR" },
+  { "network": "mainnet", "agentSeed": 212, "launchCount": 0, "salt": "36062393", "mint": "9i2vJeiU9rxi1NGch7Gzsfo1P3VgqX9h9tRgmUk5CLKR" },
+  { "network": "devnet", "agentSeed": 212, "launchCount": 0, "salt": "37337477", "mint": "3VFhXG2jWtKKg5zESBRygtEMPP7T7St4jwcNDmUUCLKR" }
+]

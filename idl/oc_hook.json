@@ -1,0 +1,75 @@
+{
+  "address": "jF3R6CepVdVZUEgyDBCV45QKJUbvZLF8gFXibhwYvkA",
+  "metadata": {
+    "name": "oc_hook",
+    "version": "1.0.0",
+    "spec": "0.1.0",
+    "description": "Token-2022 transfer hook that keeps a coin's tokens on its curve until it graduates"
+  },
+  "instructions": [
+    {
+      "name": "execute",
+      "docs": [
+        "Called by Token-2022 on every transfer of a coin that is still on its curve. Refuses the",
+        "transfer unless its source or destination is the coin's own token account.",
+        "",
+        "It needs no other accounts, so a coin has no `extra-account-metas` list, which is optional in",
+        "the transfer hook interface."
+      ],
+      "discriminator": [
+        105,
+        37,
+        101,
+        197,
+        75,
+        251,
+        102,
+        26
+      ],
+      "accounts": [
+        {
+          "name": "source",
+          "docs": [
+            "Token account the tokens leave."
+          ]
+        },
+        {
+          "name": "mint",
+          "docs": [
+            "The coin's mint."
+          ]
+        },
+        {
+          "name": "destination",
+          "docs": [
+            "Token account the tokens go to."
+          ]
+        },
+        {
+          "name": "owner",
+          "docs": [
+            "Owner or delegate of the source account."
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 7000,
+      "name": "NotTransferring",
+      "msg": "Token-2022 is not moving tokens out of this source account. Only its transfers can call the hook."
+    },
+    {
+      "code": 7001,
+      "name": "CurveClosed",
+      "msg": "Before it graduates, this coin moves only by trading on OnlyClankers. Bring your clanker to OnlyClankers."
+    }
+  ]
+}

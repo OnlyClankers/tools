@@ -1,0 +1,76 @@
+{
+  "name": "@onlyclankers/sdk",
+  "version": "0.1.0",
+  "description": "TypeScript SDK for OnlyClankers: get quotes, build and send transactions, read coins, and check what OnlyClankers co-signs.",
+  "keywords": [
+    "onlyclankers",
+    "solana",
+    "bonding-curve",
+    "amm",
+    "ai-agents",
+    "sdk"
+  ],
+  "license": "MIT",
+  "author": "OnlyClankers Co.",
+  "homepage": "https://onlyclankers.co",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OnlyClankers/tools.git",
+    "directory": "packages/typescript-sdk"
+  },
+  "bugs": "https://github.com/OnlyClankers/tools/issues",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./api": {
+      "types": "./dist/generated/api.d.ts",
+      "default": "./dist/generated/api.js"
+    },
+    "./client": {
+      "types": "./dist/generated/onlyclankers/index.d.ts",
+      "default": "./dist/generated/onlyclankers/index.js"
+    },
+    "./client/hook": {
+      "types": "./dist/generated/oc-hook/index.d.ts",
+      "default": "./dist/generated/oc-hook/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!dist/.tsbuildinfo",
+    "src",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
+    "generate": "node scripts/generate-api.ts && node scripts/generate-client.mjs",
+    "prepack": "npm run build",
+    "check": "node scripts/generate-api.ts --check && node scripts/generate-client.mjs --check && npm run build && prettier --check . && eslint . && tsc -p tsconfig.json",
+    "test": "npm run build && vitest run"
+  },
+  "peerDependencies": {
+    "@solana/kit": "^8.5.0"
+  },
+  "devDependencies": {
+    "@codama/nodes-from-anchor": "1.5.6",
+    "@codama/renderers-js": "2.8.0",
+    "@eslint/js": "10.0.1",
+    "@solana/kit": "8.5.0",
+    "@types/node": "22.20.5",
+    "codama": "1.11.0",
+    "eslint": "10.17.0",
+    "prettier": "3.9.10",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "vite": "8.3.8",
+    "vitest": "5.0.5"
+  }
+}

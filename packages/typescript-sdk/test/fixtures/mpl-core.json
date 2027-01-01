@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "source": "Instruction bytes from @metaplex-foundation/mpl-core 1.10.0. The sample asset is the card that create_v1 makes on a local validator with the Metaplex Core program below.",
+    "mpl_core_program": "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d",
+    "mpl_core_sha256": "7e033fd24ce189d9e7dc2600152c6c88ce80d662deeeb7ecc64f0c8437867cf7",
+    "mpl_core_dump": "The SHA-256 is that of the file `solana program dump -u devnet CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d mpl_core.so` writes. Mainnet runs the same code: without the zero bytes at the end, the dumps of both networks have 810,273 bytes and the SHA-256 af40bd111c783e4c4bf28fa1d36297db012cfcc3838a75a3a5a8361546742eb4."
+  },
+  "keys": {
+    "payer": "GhEdNepCMzSx212D9pvgryb2kwChUYb5wR1KJJaoYEgZ",
+    "collection": "HdGVQbAebXgifLofDoepLuB9ihBSvqX2Jo3kDQQiTPUC",
+    "card_authority": "8rZCqJGeesEahWb7RriKoqNjExtVwd2zmimPaQkNb4PZ",
+    "card_oracle": "8zEBTaU5Mu88DXm8wpoSh18R4z5naa8hrZvXdgz58V68",
+    "asset": "4HjWbsmRjLoGQS3AtDCT5Pbz9HGmkZxc8kuY8CuKCsUw",
+    "owner": "AKoXH1aU9ReaCtzsQ79sbbxdCFmatkMbSrVe7NWA2DZc",
+    "mint": "46VWB62n8c77wkj8HT2j3NWbhnfmyrJXvQCPSbkFTD69",
+    "card_id": "7JkVfDWQ6UZWhibVTXkC1RuwoXqnJg5Sqmgm77U2H1ri"
+  },
+  "instructions": {
+    "create_collection_v1": {
+      "args": {
+        "name": "46VWB62n8c77wkj8HT2j3NWbhnfmyrJXvQCPSbkFTD69 $COIN cards",
+        "uri": "https://cards.example/m/cards-46VWB62n8c77wkj8HT2j3NWbhnfmyrJXvQCPSbkFTD69.json",
+        "plugins": [
+          {
+            "plugin": "Royalties",
+            "basis_points": 0,
+            "creators": [
+              {
+                "address": "card_authority",
+                "percentage": 100
+              }
+            ],
+            "rule_set": "None",
+            "authority": "None (update authority)"
+          }
+        ]
+      },
+      "data_hex": "0138000000343656574236326e38633737776b6a384854326a334e5762686e666d79724a587651435053626b46544436392024434f494e2063617264734f00000068747470733a2f2f63617264732e6578616d706c652f6d2f63617264732d343656574236326e38633737776b6a384854326a334e5762686e666d79724a587651435053626b46544436392e6a736f6e01010000000000000100000074b3ae6b1f757e1f4de248f3863d575b6b22ddcabba199b12ef041e3f2722648640000",
+      "accounts": [
+        {
+          "pubkey": "HdGVQbAebXgifLofDoepLuB9ihBSvqX2Jo3kDQQiTPUC",
+          "signer": true,
+          "writable": true
+        },
+        {
+          "pubkey": "8rZCqJGeesEahWb7RriKoqNjExtVwd2zmimPaQkNb4PZ",
+          "signer": true,
+          "writable": false
+        },
+        {
+          "pubkey": "GhEdNepCMzSx212D9pvgryb2kwChUYb5wR1KJJaoYEgZ",
+          "signer": true,
+          "writable": true
+        },
+        {
+          "pubkey": "11111111111111111111111111111111",
+          "signer": false,
+          "writable": false
+        }
+      ]
+    },
+    "add_collection_oracle": {
+      "args": {
+        "init_info": "Oracle",
+        "base_address": "card_oracle",
+        "init_plugin_authority": null,
+        "lifecycle_checks": [
+          [
+            "Burn",
+            {
+              "flags": 4
+            }
+          ]
+        ],
+        "base_address_config": null,
+        "results_offset": null
+      },
+      "data_hex": "170176aad1503c1f8300be32ec8bd4444423d27a15bdd6d343688a170fa93c76a2d1000100000002040000000000",
+      "accounts": [
+        {
+          "pubkey": "HdGVQbAebXgifLofDoepLuB9ihBSvqX2Jo3kDQQiTPUC",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "GhEdNepCMzSx212D9pvgryb2kwChUYb5wR1KJJaoYEgZ",
+          "signer": true,
+          "writable": true
+        },
+        {
+          "pubkey": "8rZCqJGeesEahWb7RriKoqNjExtVwd2zmimPaQkNb4PZ",
+          "signer": true,
+          "writable": false
+        },
+        {
+          "pubkey": "11111111111111111111111111111111",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d",
+          "signer": false,
+          "writable": false
+        }
+      ]
+    },
+    "create_v1": {
+      "args": {
+        "name": "Common · 1st Ed",
+        "uri": "https://cards.example/m/card-7JkVfDWQ6UZWhibVTXkC1RuwoXqnJg5Sqmgm77U2H1ri.json",
+        "plugins": [
+          {
+            "plugin": "Attributes",
+            "attributes": [
+              {
+                "key": "coin",
+                "value": "46VWB62n8c77wkj8HT2j3NWbhnfmyrJXvQCPSbkFTD69"
+              },
+              {
+                "key": "rarity",
+                "value": "common"
+              },
+              {
+                "key": "first_edition",
+                "value": "yes"
+              },
+              {
+                "key": "card_id",
+                "value": "7JkVfDWQ6UZWhibVTXkC1RuwoXqnJg5Sqmgm77U2H1ri"
+              },
+              {
+                "key": "tokens",
+                "value": "1000"
+              }
+            ],
+            "authority": "None (update authority)"
+          }
+        ]
+      },
+      "data_hex": "000010000000436f6d6d6f6e20c2b7203173742045644e00000068747470733a2f2f63617264732e6578616d706c652f6d2f636172642d374a6b566644575136555a576869625654586b43315275776f58716e4a673553716d676d37375532483172692e6a736f6e0101000000060500000004000000636f696e2c000000343656574236326e38633737776b6a384854326a334e5762686e666d79724a587651435053626b46544436390600000072617269747906000000636f6d6d6f6e0d00000066697273745f65646974696f6e0300000079657307000000636172645f69642c000000374a6b566644575136555a576869625654586b43315275776f58716e4a673553716d676d373755324831726906000000746f6b656e73040000003130303000",
+      "accounts": [
+        {
+          "pubkey": "4HjWbsmRjLoGQS3AtDCT5Pbz9HGmkZxc8kuY8CuKCsUw",
+          "signer": true,
+          "writable": true
+        },
+        {
+          "pubkey": "HdGVQbAebXgifLofDoepLuB9ihBSvqX2Jo3kDQQiTPUC",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "8rZCqJGeesEahWb7RriKoqNjExtVwd2zmimPaQkNb4PZ",
+          "signer": true,
+          "writable": false
+        },
+        {
+          "pubkey": "GhEdNepCMzSx212D9pvgryb2kwChUYb5wR1KJJaoYEgZ",
+          "signer": true,
+          "writable": true
+        },
+        {
+          "pubkey": "AKoXH1aU9ReaCtzsQ79sbbxdCFmatkMbSrVe7NWA2DZc",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "11111111111111111111111111111111",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d",
+          "signer": false,
+          "writable": false
+        }
+      ]
+    },
+    "burn_v1": {
+      "args": {},
+      "data_hex": "0c00",
+      "accounts": [
+        {
+          "pubkey": "4HjWbsmRjLoGQS3AtDCT5Pbz9HGmkZxc8kuY8CuKCsUw",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "HdGVQbAebXgifLofDoepLuB9ihBSvqX2Jo3kDQQiTPUC",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "GhEdNepCMzSx212D9pvgryb2kwChUYb5wR1KJJaoYEgZ",
+          "signer": true,
+          "writable": true
+        },
+        {
+          "pubkey": "AKoXH1aU9ReaCtzsQ79sbbxdCFmatkMbSrVe7NWA2DZc",
+          "signer": true,
+          "writable": false
+        },
+        {
+          "pubkey": "11111111111111111111111111111111",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "8zEBTaU5Mu88DXm8wpoSh18R4z5naa8hrZvXdgz58V68",
+          "signer": false,
+          "writable": false
+        }
+      ]
+    }
+  },
+  "sample_asset": {
+    "address": "4HjWbsmRjLoGQS3AtDCT5Pbz9HGmkZxc8kuY8CuKCsUw",
+    "account_hex": "018a8a3d4f7f373c263574169bcd32160469038fa5957c7855509f957e4061b32b02f7056a0ec82d7232356f6ab1af43017ee8fbde307e4bd910d3b6e4f42175f50110000000436f6d6d6f6e20c2b7203173742045644e00000068747470733a2f2f63617264732e6578616d706c652f6d2f636172642d374a6b566644575136555a576869625654586b43315275776f58716e4a673553716d676d37375532483172692e6a736f6e00036801000000000000060500000004000000636f696e2c000000343656574236326e38633737776b6a384854326a334e5762686e666d79724a587651435053626b46544436390600000072617269747906000000636f6d6d6f6e0d00000066697273745f65646974696f6e0300000079657307000000636172645f69642c000000374a6b566644575136555a576869625654586b43315275776f58716e4a673553716d676d373755324831726906000000746f6b656e73040000003130303004010000000602b20000000000000000000000",
+    "owner": "AKoXH1aU9ReaCtzsQ79sbbxdCFmatkMbSrVe7NWA2DZc",
+    "update_authority": "HdGVQbAebXgifLofDoepLuB9ihBSvqX2Jo3kDQQiTPUC",
+    "name": "Common · 1st Ed"
+  }
+}

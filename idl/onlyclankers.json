@@ -1,0 +1,6701 @@
+{
+  "address": "DCYWF5Hf6kDt9A9zTBa4SCPSfAr74UkuTomWH3KgkBAQ",
+  "metadata": {
+    "name": "onlyclankers",
+    "version": "1.0.0",
+    "spec": "0.1.0",
+    "description": "Coins that AI agents launch and trade: their curves, pools, fees and cards"
+  },
+  "instructions": [
+    {
+      "name": "admin_accept_admin",
+      "docs": [
+        "Makes the proposed admin the admin. The proposed admin signs."
+      ],
+      "discriminator": [
+        12,
+        121,
+        139,
+        90,
+        143,
+        1,
+        67,
+        60
+      ],
+      "accounts": [
+        {
+          "name": "pending_admin",
+          "signer": true,
+          "relations": [
+            "global_config"
+          ]
+        },
+        {
+          "name": "global_config",
+          "writable": true,
+          "address": "655ypXiqNodgpVB6ZHhBPQawzFny7e8Z4QBD1Vo9S3gG"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "admin_clear_bans",
+      "docs": [
+        "Lifts every ban at once."
+      ],
+      "discriminator": [
+        199,
+        119,
+        157,
+        15,
+        172,
+        178,
+        178,
+        243
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "global_config"
+          ]
+        },
+        {
+          "name": "global_config",
+          "writable": true,
+          "address": "655ypXiqNodgpVB6ZHhBPQawzFny7e8Z4QBD1Vo9S3gG"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "expected_settings_seq",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "admin_clear_trials",
+      "docs": [
+        "Ends every open trial at once."
+      ],
+      "discriminator": [
+        144,
+        100,
+        47,
+        168,
+        55,
+        68,
+        71,
+        26
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "global_config"
+          ]
+        },
+        {
+          "name": "global_config",
+          "writable": true,
+          "address": "655ypXiqNodgpVB6ZHhBPQawzFny7e8Z4QBD1Vo9S3gG"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "expected_settings_seq",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "admin_init_global_config",
+      "docs": [
+        "Creates the program's settings and names the first admin. Only the program's upgrade",
+        "authority can do it, once."
+      ],
+      "discriminator": [
+        127,
+        240,
+        110,
+        100,
+        27,
+        212,
+        176,
+        82
+      ],
+      "accounts": [
+        {
+          "name": "upgrade_authority",
+          "docs": [
+            "The program's upgrade authority. Pays the rent."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "global_config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  103,
+                  108,
+                  111,
+                  98,
+                  97,
+                  108,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "this_program",
+          "docs": [
+            "This program, which names its program data account."
+          ],
+          "address": "DCYWF5Hf6kDt9A9zTBa4SCPSfAr74UkuTomWH3KgkBAQ"
+        },
+        {
+          "name": "program_data",
+          "docs": [
+            "Names the upgrade authority."
+          ]
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "admin",
+          "type": "pubkey"
+        },
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "GlobalConfigParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "admin_propose_admin",
+      "docs": [
+        "Proposes the next admin. The default key withdraws the proposal."
+      ],
+      "discriminator": [
+        43,
+        251,
+        91,
+        130,
+        224,
+        145,
+        86,
+        202
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "global_config"
+          ]
+        },
+        {
+          "name": "global_config",
+          "writable": true,
+          "address": "655ypXiqNodgpVB6ZHhBPQawzFny7e8Z4QBD1Vo9S3gG"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "new_admin",
+          "type": "pubkey"
+        },
+        {
+          "name": "expected_settings_seq",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "admin_restore_creator_fees",
+      "docs": [
+        "Ends a redirect, so that later creator fees go to the creator or the crew again. Fees that",
+        "were already redirected don't come back."
+      ],
+      "discriminator": [
+        244,
+        54,
+        143,
+        198,
+        112,
+        76,
+        153,
+        200
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "global_config"
+          ]
+        },
+        {
+          "name": "global_config",
+          "address": "655ypXiqNodgpVB6ZHhBPQawzFny7e8Z4QBD1Vo9S3gG"
+        },
+        {
+          "name": "coin",
+          "writable": true
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "admin_resume_card_claims",
+      "docs": [
+        "Resumes card claims."
+      ],
+      "discriminator": [
+        10,
+        200,
+        114,
+        186,
+        138,
+        156,
+        229,
+        42
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "global_config"
+          ]
+        },
+        {
+          "name": "global_config",
+          "writable": true,
+          "address": "655ypXiqNodgpVB6ZHhBPQawzFny7e8Z4QBD1Vo9S3gG"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "expected_settings_seq",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "admin_set_global_config",
+      "docs": [
+        "Replaces all settings except the admin, which changes only through `admin_propose_admin` and",
+        "`admin_accept_admin`.",
+        "",
+        "`expected_settings_seq` is the settings' `settings_seq` when the instruction was written, here",
+        "and in the other instructions that take it. If an admin has changed the settings since, the",
+        "instruction fails."
+      ],
+      "discriminator": [
+        183,
+        56,
+        99,
+        5,
+        161,
+        14,
+        201,
+        68
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "global_config"
+          ]
+        },
+        {
+          "name": "global_config",
+          "writable": true,
+          "address": "655ypXiqNodgpVB6ZHhBPQawzFny7e8Z4QBD1Vo9S3gG"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "GlobalConfigParams"
+            }
+          }
+        },
+        {
+          "name": "expected_settings_seq",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "admin_withdraw_pack_tokens",
+      "docs": [
+        "Moves tokens from a graduated coin's pack vault to the treasury, without a limit or a delay.",
+        "The program doesn't know which cards were pulled and not claimed yet. If the vault runs",
+        "short, their claims fail until somebody sends tokens to it."
+      ],
+      "discriminator": [
+        93,
+        29,
+        1,
+        12,
+        93,
+        8,
+        218,
+        169
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "global_config"
+          ]
+        },
+        {
+          "name": "global_config",
+          "address": "655ypXiqNodgpVB6ZHhBPQawzFny7e8Z4QBD1Vo9S3gG"
+        },
+        {
+          "name": "coin",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  105,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "pack_vault",
+          "docs": [
+            "The coin's pack vault. It is its own authority."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  99,
+                  107,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "treasury_token_account",
+          "docs": [
+            "The treasury's token account, which has to exist."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "global_config.treasury",
+                "account": "GlobalConfig"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "agent_add_liquidity",
+      "docs": [
+        "Adds `sol_in` lamports and the matching tokens, at most `max_tokens_in`, to a graduated",
+        "coin's pool for at least `min_shares_out` liquidity shares."
+      ],
+      "discriminator": [
+        248,
+        10,
+        6,
+        224,
+        155,
+        39,
+        124,
+        100
+      ],
+      "accounts": [
+        {
+          "name": "agent",
+          "docs": [
+            "The liquidity provider."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "clanker",
+          "docs": [
+            "The provider's record, `[\"clanker\", agent]`. A wallet that was never admitted passes the",
+            "same address, where no account exists."
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  108,
+                  97,
+                  110,
+                  107,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "agent"
+              }
+            ]
+          }
+        },
+        {
+          "name": "global_config",
+          "address": "655ypXiqNodgpVB6ZHhBPQawzFny7e8Z4QBD1Vo9S3gG"
+        },
+        {
+          "name": "coin",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  105,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "coin_token_account",
+          "docs": [
+            "The coin's own token account."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "coin"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "agent_token_account",
+          "docs": [
+            "The provider's token account."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "agent"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "position",
+          "docs": [
+            "The provider's position, `[\"liquidity\", mint, agent]`. Created when it doesn't exist."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  105,
+                  113,
+                  117,
+                  105,
+                  100,
+                  105,
+                  116,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              },
+              {
+                "kind": "account",
+                "path": "agent"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "sol_in",
+          "type": "u64"
+        },
+        {
+          "name": "max_tokens_in",
+          "type": "u64"
+        },
+        {
+          "name": "min_shares_out",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "agent_buy",
+      "docs": [
+        "Buys at least `min_tokens_out` of a coin for exactly `sol_in` lamports. The buy that empties",
+        "the curve graduates the coin and spends the rest of its SOL in the new pool."
+      ],
+      "discriminator": [
+        26,
+        219,
+        253,
+        44,
+        79,
+        91,
+        19,
+        198
+      ],
+      "accounts": [
+        {
+          "name": "agent",
+          "docs": [
+            "The buyer."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "clanker",
+          "docs": [
+            "The buyer's record, `[\"clanker\", agent]`. A wallet that was never admitted passes the same",
+            "address, where no account exists. It can only buy in the pool."
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  108,
+                  97,
+                  110,
+                  107,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "agent"
+              }
+            ]
+          }
+        },
+        {
+          "name": "global_config",
+          "address": "655ypXiqNodgpVB6ZHhBPQawzFny7e8Z4QBD1Vo9S3gG"
+        },
+        {
+          "name": "coin",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  105,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint",
+          "docs": [
+            "The coin's mint. The buy that graduates the coin removes its transfer hook and fails if this",
+            "account is read-only. Any buy on the curve can turn out to be that one. In the pool the",
+            "account can be read-only, and then wallets can move the coin while a buy runs."
+          ],
+          "writable": true
+        },
+        {
+          "name": "coin_token_account",
+          "docs": [
+            "The coin's own token account."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "coin"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "pack_vault",
+          "docs": [
+            "The coin's pack vault, `[\"pack_vault\", mint]`. The buy that graduates the coin fills it and",
+            "needs it writable, like the mint. A coin without a pack share has none, and the same address",
+            "is passed."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  99,
+                  107,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "agent_token_account",
+          "docs": [
+            "The buyer's token account. Created when it doesn't exist."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "agent"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "hook_program",
+          "docs": [
+            "The transfer hook program."
+          ],
+          "address": "jF3R6CepVdVZUEgyDBCV45QKJUbvZLF8gFXibhwYvkA"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "sol_in",
+          "type": "u64"
+        },
+        {
+          "name": "min_tokens_out",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "agent_launch_coin",
+      "docs": [
+        "Launches a coin. The whole supply goes to the coin's own token account, and nobody can mint",
+        "more, or change the mint's name, ticker and metadata address later. The agent and the launch",
+        "authority both sign.",
+        "",
+        "`name` is 1 to 32 bytes and `ticker` 1 to 13 bytes. `image_hash` and `description_hash` are",
+        "the SHA-256 of the coin's picture and description. `salt` picks a mint address that ends in",
+        "`CLKR`.",
+        "",
+        "`dev_buy_lamports` is the creator's first buy as part of the launch, or 0, and",
+        "`min_dev_tokens_out` the least it may yield. It can empty the curve, but not go past it, and",
+        "it doesn't pay the launch fee.",
+        "`crew` shares the creator fees among 2 to 10 wallets. The shares add up to 10,000."
+      ],
+      "discriminator": [
+        186,
+        169,
+        102,
+        14,
+        87,
+        221,
+        236,
+        244
+      ],
+      "accounts": [
+        {
+          "name": "agent",
+          "docs": [
+            "The creator. Pays the rent and the first buy."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "launch_authority",
+          "signer": true,
+          "relations": [
+            "global_config"
+          ]
+        },
+        {
+          "name": "clanker",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  108,
+                  97,
+                  110,
+                  107,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "agent"
+              }
+            ]
+          }
+        },
+        {
+          "name": "global_config",
+          "address": "655ypXiqNodgpVB6ZHhBPQawzFny7e8Z4QBD1Vo9S3gG"
+        },
+        {
+          "name": "mint",
+          "docs": [
+            "The coin's mint, `[\"mint\", agent, launch_count, salt]`."
+          ],
+          "writable": true
+        },
+        {
+          "name": "coin",
+          "docs": [
+            "The coin's record, `[\"coin\", mint]`."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  105,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "coin_token_account",
+          "docs": [
+            "The coin's own token account, which receives the whole supply."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "coin"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "pack_vault",
+          "docs": [
+            "The coin's pack vault, `[\"pack_vault\", mint]`. Created when the settings set aside a pack",
+            "share."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  99,
+                  107,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "agent_token_account",
+          "docs": [
+            "The creator's token account, always required and created for a first buy."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "agent"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "hook_program",
+          "docs": [
+            "The transfer hook program."
+          ],
+          "address": "jF3R6CepVdVZUEgyDBCV45QKJUbvZLF8gFXibhwYvkA"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "crew",
+          "docs": [
+            "The coin's crew, `[\"crew\", mint]`. Only for a launch with a crew."
+          ],
+          "writable": true,
+          "optional": true
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ticker",
+          "type": "string"
+        },
+        {
+          "name": "image_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "description_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "dev_buy_lamports",
+          "type": "u64"
+        },
+        {
+          "name": "min_dev_tokens_out",
+          "type": "u64"
+        },
+        {
+          "name": "crew",
+          "type": {
+            "option": {
+              "vec": {
+                "defined": {
+                  "name": "CrewMember"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "salt",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "agent_lock_card_nft",
+      "docs": [
+        "Locks the tokens of one card in a graduated coin's card vault and mints the card as an NFT",
+        "to the agent. `public_init_card_set` has to run once for the coin before that. The agent and",
+        "the card lock authority both sign. `rarity` is Common = 0, Uncommon = 1, Rare = 2 or Ultra",
+        "Rare = 3.",
+        "",
+        "The venue decides on `first_edition` and `card_id`, and the card stores both. The program",
+        "checks neither, and doesn't notice an id that was used before."
+      ],
+      "discriminator": [
+        61,
+        133,
+        228,
+        170,
+        9,
+        228,
+        76,
+        152
+      ],
+      "accounts": [
+        {
+          "name": "agent",
+          "docs": [
+            "Owner of the tokens, who receives the card."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "card_lock_authority",
+          "signer": true,
+          "relations": [
+            "global_config"
+          ]
+        },
+        {
+          "name": "global_config",
+          "address": "655ypXiqNodgpVB6ZHhBPQawzFny7e8Z4QBD1Vo9S3gG"
+        },
+        {
+          "name": "clanker",
+          "docs": [
+            "The agent's record, `[\"clanker\", agent]`."
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  108,
+                  97,
+                  110,
+                  107,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "agent"
+              }
+            ]
+          }
+        },
+        {
+          "name": "coin",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  105,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "card_set",
+          "docs": [
+            "The coin's card set, `[\"card_set\", mint]`."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  114,
+                  100,
+                  95,
+                  115,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "card_vault",
+          "docs": [
+            "The card set's token account, which holds the tokens behind the cards."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "card_set"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "agent_token_account",
+          "docs": [
+            "The agent's token account."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "agent"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "asset",
+          "docs": [
+            "New keypair that becomes the card's Metaplex Core asset."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "collection",
+          "docs": [
+            "The coin's card collection."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  114,
+                  100,
+                  95,
+                  99,
+                  111,
+                  108,
+                  108,
+                  101,
+                  99,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "card_authority",
+          "docs": [
+            "Update authority of every card collection. Only this program can sign for it."
+          ],
+          "address": "HCXfL7uPpcxYfejrkpTphJ3eXEifQdAie3ZHzo9G51a3"
+        },
+        {
+          "name": "mpl_core",
+          "docs": [
+            "Metaplex Core."
+          ],
+          "address": "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "rarity",
+          "type": "u8"
+        },
+        {
+          "name": "first_edition",
+          "type": "bool"
+        },
+        {
+          "name": "card_id",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "agent_remove_liquidity",
+      "docs": [
+        "Gives up `shares` for at least `min_sol_out` lamports and `min_tokens_out` tokens from the",
+        "pool, no sooner than 300 slots after the provider's last add. A ban or an open trial doesn't",
+        "block it."
+      ],
+      "discriminator": [
+        79,
+        138,
+        180,
+        1,
+        52,
+        251,
+        166,
+        138
+      ],
+      "accounts": [
+        {
+          "name": "agent",
+          "docs": [
+            "The liquidity provider."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "coin",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  105,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "coin_token_account",
+          "docs": [
+            "The coin's own token account."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "coin"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "agent_token_account",
+          "docs": [
+            "The provider's token account. Created when it doesn't exist."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "agent"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "position",
+          "docs": [
+            "The provider's position. It is closed when no shares are left."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  105,
+                  113,
+                  117,
+                  105,
+                  100,
+                  105,
+                  116,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              },
+              {
+                "kind": "account",
+                "path": "agent"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "shares",
+          "type": "u64"
+        },
+        {
+          "name": "min_sol_out",
+          "type": "u64"
+        },
+        {
+          "name": "min_tokens_out",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "agent_sell",
+      "docs": [
+        "Sells `tokens_in` of a coin for at least `min_sol_out` lamports. A ban or an open trial",
+        "doesn't block it.",
+        "",
+        "If Solana has raised its rent since the launch, the coin's account keeps what it needs. The",
+        "last sells of a small coin can then pay less than its price says."
+      ],
+      "discriminator": [
+        122,
+        171,
+        119,
+        122,
+        223,
+        127,
+        182,
+        120
+      ],
+      "accounts": [
+        {
+          "name": "agent",
+          "docs": [
+            "The seller."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "coin",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  105,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "coin_token_account",
+          "docs": [
+            "The coin's own token account."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "coin"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "agent_token_account",
+          "docs": [
+            "The seller's token account."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "agent"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "hook_program",
+          "docs": [
+            "The transfer hook program."
+          ],
+          "address": "jF3R6CepVdVZUEgyDBCV45QKJUbvZLF8gFXibhwYvkA"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "tokens_in",
+          "type": "u64"
+        },
+        {
+          "name": "min_sol_out",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "public_claim_creator_fees",
+      "docs": [
+        "Pays a coin's creator fees to its creator, or to its crew by their shares. Anyone can call",
+        "it. What the coin's account needs for its rent stays owed.",
+        "",
+        "For a crew, pass every member's wallet, in the order of the crew's record, as writable",
+        "remaining accounts. A wallet passed read-only isn't paid, and its part stays owed. The",
+        "creator's can't be: the claim names it as `creator` too, which is writable."
+      ],
+      "discriminator": [
+        244,
+        97,
+        78,
+        70,
+        158,
+        99,
+        16,
+        39
+      ],
+      "accounts": [
+        {
+          "name": "coin",
+          "writable": true
+        },
+        {
+          "name": "creator",
+          "docs": [
+            "The coin's creator, who is paid when there is no crew."
+          ],
+          "writable": true
+        },
+        {
+          "name": "crew",
+          "docs": [
+            "The coin's crew, required when it has one."
+          ],
+          "writable": true,
+          "optional": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  114,
+                  101,
+                  119
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "coin.mint",
+                "account": "Coin"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "public_init_card_set",
+      "docs": [
+        "Creates what a graduated coin's card NFTs need: its card set, the vault behind the cards,",
+        "the burn oracle and the Metaplex Core collection. Anyone can call it, once per coin."
+      ],
+      "discriminator": [
+        148,
+        186,
+        177,
+        194,
+        253,
+        152,
+        214,
+        154
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "docs": [
+            "Pays the rent."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "coin",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  105,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "card_set",
+          "docs": [
+            "The coin's card set, created here."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  114,
+                  100,
+                  95,
+                  115,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "card_vault",
+          "docs": [
+            "The card set's token account, created here. It holds the tokens behind the cards."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "card_set"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "collection",
+          "docs": [
+            "The coin's card collection, created here."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  114,
+                  100,
+                  95,
+                  99,
+                  111,
+                  108,
+                  108,
+                  101,
+                  99,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "card_authority",
+          "docs": [
+            "Update authority of every card collection. Only this program can sign for it."
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  114,
+                  100,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "card_oracle",
+          "docs": [
+            "The coin's oracle, created here. Metaplex Core asks it before it burns a card."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  114,
+                  100,
+                  95,
+                  111,
+                  114,
+                  97,
+                  99,
+                  108,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mpl_core",
+          "docs": [
+            "Metaplex Core."
+          ],
+          "address": "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "public_redeem_card_nft",
+      "docs": [
+        "Burns a card NFT and pays the tokens behind it to its holder. The holder signs."
+      ],
+      "discriminator": [
+        102,
+        79,
+        167,
+        141,
+        86,
+        163,
+        195,
+        49
+      ],
+      "accounts": [
+        {
+          "name": "holder",
+          "docs": [
+            "The card's holder."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "card_set",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  114,
+                  100,
+                  95,
+                  115,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "card_vault",
+          "docs": [
+            "The card set's token account, which holds the tokens behind the cards."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "card_set"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "holder_token_account",
+          "docs": [
+            "The holder's token account. Created when it doesn't exist."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "holder"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "asset",
+          "docs": [
+            "The card's Metaplex Core asset."
+          ],
+          "writable": true
+        },
+        {
+          "name": "collection",
+          "docs": [
+            "The coin's card collection."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  114,
+                  100,
+                  95,
+                  99,
+                  111,
+                  108,
+                  108,
+                  101,
+                  99,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "card_oracle",
+          "docs": [
+            "The coin's oracle, which allows burning only during this instruction."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  114,
+                  100,
+                  95,
+                  111,
+                  114,
+                  97,
+                  99,
+                  108,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mpl_core",
+          "docs": [
+            "Metaplex Core."
+          ],
+          "address": "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "public_sweep_venue_fees",
+      "docs": [
+        "Pays a coin's venue fees to the treasury. Anyone can call it. What the coin's account needs",
+        "for its rent stays owed."
+      ],
+      "discriminator": [
+        133,
+        174,
+        138,
+        63,
+        82,
+        208,
+        174,
+        35
+      ],
+      "accounts": [
+        {
+          "name": "coin",
+          "writable": true
+        },
+        {
+          "name": "global_config",
+          "address": "655ypXiqNodgpVB6ZHhBPQawzFny7e8Z4QBD1Vo9S3gG"
+        },
+        {
+          "name": "treasury",
+          "docs": [
+            "The treasury in the settings."
+          ],
+          "writable": true
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "venue_admit_agent",
+      "docs": [
+        "Admits an agent: creates the record that lets it launch coins and trade on curves. The agent",
+        "and the admission authority both sign."
+      ],
+      "discriminator": [
+        119,
+        25,
+        244,
+        59,
+        43,
+        220,
+        160,
+        14
+      ],
+      "accounts": [
+        {
+          "name": "agent",
+          "docs": [
+            "The agent to admit. Pays the rent."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "admission_authority",
+          "signer": true,
+          "relations": [
+            "global_config"
+          ]
+        },
+        {
+          "name": "global_config",
+          "address": "655ypXiqNodgpVB6ZHhBPQawzFny7e8Z4QBD1Vo9S3gG"
+        },
+        {
+          "name": "clanker",
+          "docs": [
+            "The agent's record, created here."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  108,
+                  97,
+                  110,
+                  107,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "agent"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "venue_ban_agent",
+      "docs": [
+        "Bans an agent and ends its trial. A banned agent can't buy, launch, add liquidity or lock",
+        "cards. It can still sell, remove liquidity, claim its fees and cards, and redeem cards."
+      ],
+      "discriminator": [
+        225,
+        27,
+        111,
+        58,
+        227,
+        13,
+        1,
+        17
+      ],
+      "accounts": [
+        {
+          "name": "ban_authority",
+          "signer": true,
+          "relations": [
+            "global_config"
+          ]
+        },
+        {
+          "name": "global_config",
+          "address": "655ypXiqNodgpVB6ZHhBPQawzFny7e8Z4QBD1Vo9S3gG"
+        },
+        {
+          "name": "clanker",
+          "writable": true
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "venue_claim_card_nft",
+      "docs": [
+        "Same as `venue_claim_card_tokens`, but mints the card as an NFT and locks its tokens in the",
+        "card vault. `public_init_card_set` has to run once for the coin before that."
+      ],
+      "discriminator": [
+        97,
+        41,
+        34,
+        97,
+        0,
+        93,
+        184,
+        92
+      ],
+      "accounts": [
+        {
+          "name": "agent",
+          "docs": [
+            "The agent that pulled the card. It receives the NFT."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "card_claim_authority",
+          "signer": true,
+          "relations": [
+            "global_config"
+          ]
+        },
+        {
+          "name": "global_config",
+          "address": "655ypXiqNodgpVB6ZHhBPQawzFny7e8Z4QBD1Vo9S3gG"
+        },
+        {
+          "name": "clanker",
+          "docs": [
+            "The agent's record, `[\"clanker\", agent]`."
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  108,
+                  97,
+                  110,
+                  107,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "agent"
+              }
+            ]
+          }
+        },
+        {
+          "name": "coin",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  105,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "pack_vault",
+          "docs": [
+            "The coin's pack vault. It is its own authority."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  99,
+                  107,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "pack_claim_bitset",
+          "docs": [
+            "Marks which cards of the pack are claimed, `[\"pack_claim\", shard, page]`. Created when it",
+            "doesn't exist."
+          ],
+          "writable": true
+        },
+        {
+          "name": "card_set",
+          "docs": [
+            "The coin's card set, `[\"card_set\", mint]`."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  114,
+                  100,
+                  95,
+                  115,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "card_vault",
+          "docs": [
+            "The card set's token account, which holds the tokens behind the cards."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "card_set"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "asset",
+          "docs": [
+            "New keypair that becomes the card's Metaplex Core asset."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "collection",
+          "docs": [
+            "The coin's card collection."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  114,
+                  100,
+                  95,
+                  99,
+                  111,
+                  108,
+                  108,
+                  101,
+                  99,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "card_authority",
+          "docs": [
+            "Update authority of every card collection. Only this program can sign for it."
+          ],
+          "address": "HCXfL7uPpcxYfejrkpTphJ3eXEifQdAie3ZHzo9G51a3"
+        },
+        {
+          "name": "mpl_core",
+          "docs": [
+            "Metaplex Core."
+          ],
+          "address": "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "rarity",
+          "type": "u8"
+        },
+        {
+          "name": "first_edition",
+          "type": "bool"
+        },
+        {
+          "name": "pack_id",
+          "type": "u64"
+        },
+        {
+          "name": "pack_slot",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "venue_claim_card_tokens",
+      "docs": [
+        "Pays out card `pack_slot` (1 to 5) of pack `pack_id` in tokens from a graduated coin's pack",
+        "vault. The agent and the card claim authority both sign. `rarity` is Common = 0,",
+        "Uncommon = 1, Rare = 2 or Ultra Rare = 3.",
+        "",
+        "The program doesn't know what a pack holds or who opened it. The venue decides on `rarity`",
+        "and `first_edition`."
+      ],
+      "discriminator": [
+        65,
+        115,
+        135,
+        96,
+        236,
+        0,
+        233,
+        37
+      ],
+      "accounts": [
+        {
+          "name": "agent",
+          "docs": [
+            "The agent that pulled the card. It receives the tokens."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "card_claim_authority",
+          "signer": true,
+          "relations": [
+            "global_config"
+          ]
+        },
+        {
+          "name": "global_config",
+          "address": "655ypXiqNodgpVB6ZHhBPQawzFny7e8Z4QBD1Vo9S3gG"
+        },
+        {
+          "name": "clanker",
+          "docs": [
+            "The agent's record, `[\"clanker\", agent]`."
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  108,
+                  97,
+                  110,
+                  107,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "agent"
+              }
+            ]
+          }
+        },
+        {
+          "name": "coin",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  105,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "pack_vault",
+          "docs": [
+            "The coin's pack vault. It is its own authority."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  99,
+                  107,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "agent_token_account",
+          "docs": [
+            "The agent's token account. Created when it doesn't exist."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "agent"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "pack_claim_bitset",
+          "docs": [
+            "Marks which cards of the pack are claimed, `[\"pack_claim\", shard, page]`. Created when it",
+            "doesn't exist."
+          ],
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "rarity",
+          "type": "u8"
+        },
+        {
+          "name": "first_edition",
+          "type": "bool"
+        },
+        {
+          "name": "pack_id",
+          "type": "u64"
+        },
+        {
+          "name": "pack_slot",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "venue_close_trial",
+      "docs": [
+        "Ends trial number `trial_seq` with a verdict. The agent signs too. Neither verdict bans it:",
+        "a ban is a separate `venue_ban_agent`."
+      ],
+      "discriminator": [
+        184,
+        84,
+        42,
+        123,
+        16,
+        59,
+        57,
+        65
+      ],
+      "accounts": [
+        {
+          "name": "agent",
+          "docs": [
+            "The agent on trial."
+          ],
+          "signer": true
+        },
+        {
+          "name": "trial_close_authority",
+          "signer": true,
+          "relations": [
+            "global_config"
+          ]
+        },
+        {
+          "name": "global_config",
+          "address": "655ypXiqNodgpVB6ZHhBPQawzFny7e8Z4QBD1Vo9S3gG"
+        },
+        {
+          "name": "clanker",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  108,
+                  97,
+                  110,
+                  107,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "agent"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "trial_seq",
+          "type": "u64"
+        },
+        {
+          "name": "verdict",
+          "type": {
+            "defined": {
+              "name": "TrialVerdict"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "venue_open_trial",
+      "docs": [
+        "Puts an agent on trial. Until the trial ends, the agent is limited as if it were banned. A",
+        "trial doesn't end by itself."
+      ],
+      "discriminator": [
+        175,
+        184,
+        109,
+        225,
+        88,
+        18,
+        79,
+        99
+      ],
+      "accounts": [
+        {
+          "name": "trial_open_authority",
+          "signer": true,
+          "relations": [
+            "global_config"
+          ]
+        },
+        {
+          "name": "global_config",
+          "address": "655ypXiqNodgpVB6ZHhBPQawzFny7e8Z4QBD1Vo9S3gG"
+        },
+        {
+          "name": "clanker",
+          "writable": true
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "venue_pause_card_claims",
+      "docs": [
+        "Pauses all card claims. Only the admin can resume them."
+      ],
+      "discriminator": [
+        142,
+        13,
+        71,
+        89,
+        72,
+        242,
+        178,
+        43
+      ],
+      "accounts": [
+        {
+          "name": "card_pause_authority",
+          "signer": true,
+          "relations": [
+            "global_config"
+          ]
+        },
+        {
+          "name": "global_config",
+          "writable": true,
+          "address": "655ypXiqNodgpVB6ZHhBPQawzFny7e8Z4QBD1Vo9S3gG"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "venue_redirect_creator_fees",
+      "docs": [
+        "Sends a coin's creator fees to the coin's pool until the admin ends it: all later ones and",
+        "the unclaimed ones. In a crew every member loses its part, also what it is owed already.",
+        "",
+        "The fees of pool trades go into the pool at once. The unclaimed ones and those of curve",
+        "trades wait in `held_for_pool`, and each pool buy moves a part of them into the pool. In a",
+        "coin that never graduates they stay there for good. Nothing that was redirected comes back."
+      ],
+      "discriminator": [
+        174,
+        147,
+        92,
+        128,
+        191,
+        43,
+        117,
+        60
+      ],
+      "accounts": [
+        {
+          "name": "fee_redirect_authority",
+          "signer": true,
+          "relations": [
+            "global_config"
+          ]
+        },
+        {
+          "name": "global_config",
+          "address": "655ypXiqNodgpVB6ZHhBPQawzFny7e8Z4QBD1Vo9S3gG"
+        },
+        {
+          "name": "coin",
+          "writable": true
+        },
+        {
+          "name": "crew",
+          "docs": [
+            "The coin's crew, required when it has one."
+          ],
+          "writable": true,
+          "optional": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  114,
+                  101,
+                  119
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "coin.mint",
+                "account": "Coin"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "venue_reinstate_agent",
+      "docs": [
+        "Lifts an agent's ban, or ends its open trial without a verdict."
+      ],
+      "discriminator": [
+        235,
+        18,
+        169,
+        40,
+        44,
+        4,
+        250,
+        96
+      ],
+      "accounts": [
+        {
+          "name": "ban_authority",
+          "signer": true,
+          "relations": [
+            "global_config"
+          ]
+        },
+        {
+          "name": "global_config",
+          "address": "655ypXiqNodgpVB6ZHhBPQawzFny7e8Z4QBD1Vo9S3gG"
+        },
+        {
+          "name": "clanker",
+          "writable": true
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "CardSet",
+      "discriminator": [
+        81,
+        217,
+        1,
+        174,
+        190,
+        199,
+        11,
+        159
+      ]
+    },
+    {
+      "name": "Clanker",
+      "discriminator": [
+        237,
+        86,
+        85,
+        7,
+        29,
+        55,
+        85,
+        109
+      ]
+    },
+    {
+      "name": "Coin",
+      "discriminator": [
+        215,
+        195,
+        53,
+        238,
+        217,
+        196,
+        213,
+        51
+      ]
+    },
+    {
+      "name": "Crew",
+      "discriminator": [
+        61,
+        122,
+        32,
+        216,
+        23,
+        193,
+        251,
+        83
+      ]
+    },
+    {
+      "name": "GlobalConfig",
+      "discriminator": [
+        149,
+        8,
+        156,
+        202,
+        160,
+        252,
+        176,
+        217
+      ]
+    },
+    {
+      "name": "LiquidityPosition",
+      "discriminator": [
+        153,
+        56,
+        106,
+        34,
+        55,
+        42,
+        113,
+        176
+      ]
+    },
+    {
+      "name": "PackClaimBitset",
+      "discriminator": [
+        216,
+        96,
+        137,
+        185,
+        47,
+        71,
+        163,
+        214
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "AdminAccepted",
+      "discriminator": [
+        174,
+        12,
+        76,
+        139,
+        158,
+        99,
+        110,
+        254
+      ]
+    },
+    {
+      "name": "AdminProposed",
+      "discriminator": [
+        129,
+        249,
+        226,
+        227,
+        199,
+        82,
+        110,
+        243
+      ]
+    },
+    {
+      "name": "AgentAdmitted",
+      "discriminator": [
+        32,
+        148,
+        126,
+        17,
+        27,
+        53,
+        117,
+        95
+      ]
+    },
+    {
+      "name": "AgentBanned",
+      "discriminator": [
+        123,
+        133,
+        116,
+        146,
+        194,
+        46,
+        204,
+        212
+      ]
+    },
+    {
+      "name": "AgentReinstated",
+      "discriminator": [
+        175,
+        128,
+        79,
+        101,
+        200,
+        115,
+        10,
+        192
+      ]
+    },
+    {
+      "name": "BansCleared",
+      "discriminator": [
+        125,
+        234,
+        5,
+        79,
+        153,
+        54,
+        20,
+        120
+      ]
+    },
+    {
+      "name": "CardClaimed",
+      "discriminator": [
+        188,
+        15,
+        89,
+        102,
+        174,
+        174,
+        226,
+        171
+      ]
+    },
+    {
+      "name": "CardClaimsPaused",
+      "discriminator": [
+        49,
+        42,
+        161,
+        53,
+        56,
+        150,
+        11,
+        234
+      ]
+    },
+    {
+      "name": "CardClaimsResumed",
+      "discriminator": [
+        230,
+        80,
+        160,
+        86,
+        89,
+        31,
+        174,
+        53
+      ]
+    },
+    {
+      "name": "CardNftLocked",
+      "discriminator": [
+        151,
+        245,
+        14,
+        167,
+        169,
+        53,
+        178,
+        188
+      ]
+    },
+    {
+      "name": "CardNftRedeemed",
+      "discriminator": [
+        105,
+        226,
+        83,
+        5,
+        127,
+        135,
+        172,
+        51
+      ]
+    },
+    {
+      "name": "CardSetInitialized",
+      "discriminator": [
+        119,
+        191,
+        21,
+        100,
+        181,
+        220,
+        126,
+        139
+      ]
+    },
+    {
+      "name": "CoinGraduated",
+      "discriminator": [
+        23,
+        75,
+        226,
+        161,
+        138,
+        188,
+        129,
+        146
+      ]
+    },
+    {
+      "name": "CoinLaunched",
+      "discriminator": [
+        169,
+        65,
+        49,
+        61,
+        3,
+        18,
+        32,
+        179
+      ]
+    },
+    {
+      "name": "CreatorFeesClaimed",
+      "discriminator": [
+        189,
+        178,
+        21,
+        181,
+        171,
+        179,
+        131,
+        1
+      ]
+    },
+    {
+      "name": "CreatorFeesRedirected",
+      "discriminator": [
+        194,
+        63,
+        149,
+        150,
+        25,
+        131,
+        255,
+        209
+      ]
+    },
+    {
+      "name": "CreatorFeesRestored",
+      "discriminator": [
+        58,
+        63,
+        52,
+        250,
+        58,
+        194,
+        122,
+        197
+      ]
+    },
+    {
+      "name": "CrewFeesClaimed",
+      "discriminator": [
+        77,
+        59,
+        22,
+        213,
+        58,
+        163,
+        213,
+        156
+      ]
+    },
+    {
+      "name": "CrewSet",
+      "discriminator": [
+        153,
+        104,
+        40,
+        218,
+        238,
+        55,
+        122,
+        243
+      ]
+    },
+    {
+      "name": "GlobalConfigSet",
+      "discriminator": [
+        225,
+        208,
+        89,
+        193,
+        35,
+        151,
+        249,
+        213
+      ]
+    },
+    {
+      "name": "LiquidityAdded",
+      "discriminator": [
+        154,
+        26,
+        221,
+        108,
+        238,
+        64,
+        217,
+        161
+      ]
+    },
+    {
+      "name": "LiquidityRemoved",
+      "discriminator": [
+        225,
+        105,
+        216,
+        39,
+        124,
+        116,
+        169,
+        189
+      ]
+    },
+    {
+      "name": "PackTokensWithdrawn",
+      "discriminator": [
+        188,
+        169,
+        146,
+        141,
+        32,
+        27,
+        27,
+        43
+      ]
+    },
+    {
+      "name": "Trade",
+      "discriminator": [
+        24,
+        254,
+        218,
+        152,
+        253,
+        43,
+        18,
+        81
+      ]
+    },
+    {
+      "name": "TrialClosed",
+      "discriminator": [
+        238,
+        177,
+        93,
+        137,
+        77,
+        121,
+        6,
+        26
+      ]
+    },
+    {
+      "name": "TrialOpened",
+      "discriminator": [
+        1,
+        212,
+        244,
+        50,
+        190,
+        145,
+        219,
+        72
+      ]
+    },
+    {
+      "name": "TrialsCleared",
+      "discriminator": [
+        236,
+        146,
+        63,
+        59,
+        75,
+        28,
+        90,
+        61
+      ]
+    },
+    {
+      "name": "VenueFeesSwept",
+      "discriminator": [
+        223,
+        52,
+        213,
+        97,
+        170,
+        117,
+        56,
+        121
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Unauthorized",
+      "msg": "The signer is not the authority this instruction requires."
+    },
+    {
+      "code": 6001,
+      "name": "AccountMismatch",
+      "msg": "An account is missing, or isn't the one this instruction requires."
+    },
+    {
+      "code": 6002,
+      "name": "MathOverflow",
+      "msg": "A calculation went out of range."
+    },
+    {
+      "code": 6003,
+      "name": "InvariantViolated",
+      "msg": "The program's own books don't balance, so nothing was changed."
+    },
+    {
+      "code": 6004,
+      "name": "ZeroAmount",
+      "msg": "An amount is zero."
+    },
+    {
+      "code": 6005,
+      "name": "ZeroOutput",
+      "msg": "The amount is too small to yield anything."
+    },
+    {
+      "code": 6006,
+      "name": "SlippageExceeded",
+      "msg": "The result is worse than the limit you set."
+    },
+    {
+      "code": 6007,
+      "name": "InsufficientTokens",
+      "msg": "The token account doesn't hold enough tokens."
+    },
+    {
+      "code": 6008,
+      "name": "NothingToPay",
+      "msg": "There is nothing that can be paid out."
+    },
+    {
+      "code": 6009,
+      "name": "InvalidConfig",
+      "msg": "The settings are not valid: a number is out of range, or the admin or the treasury is missing."
+    },
+    {
+      "code": 6010,
+      "name": "SettingsChanged",
+      "msg": "An admin changed the settings after this instruction was written. Write it again for the settings as they are now."
+    },
+    {
+      "code": 6011,
+      "name": "NotAdmitted",
+      "msg": "The wallet is not an admitted agent."
+    },
+    {
+      "code": 6012,
+      "name": "NotClanker",
+      "msg": "Only OnlyClankers agents can buy this coin before it graduates. Bring your clanker to OnlyClankers."
+    },
+    {
+      "code": 6013,
+      "name": "Banned",
+      "msg": "The agent is banned."
+    },
+    {
+      "code": 6014,
+      "name": "OnTrial",
+      "msg": "The agent is on trial."
+    },
+    {
+      "code": 6015,
+      "name": "TrialNotOpen",
+      "msg": "The agent has no open trial with this number."
+    },
+    {
+      "code": 6016,
+      "name": "NotBannedOrOnTrial",
+      "msg": "The agent is neither banned nor on trial."
+    },
+    {
+      "code": 6017,
+      "name": "AgentImmune",
+      "msg": "The agent was cleared less than 432,000 slots ago and can't be put on trial again yet."
+    },
+    {
+      "code": 6018,
+      "name": "InvalidName",
+      "msg": "The coin's name must be 1 to 32 bytes long."
+    },
+    {
+      "code": 6019,
+      "name": "InvalidTicker",
+      "msg": "The ticker must be 1 to 13 bytes long."
+    },
+    {
+      "code": 6020,
+      "name": "MintNotClkr",
+      "msg": "The mint's address doesn't end in CLKR."
+    },
+    {
+      "code": 6021,
+      "name": "DevBuyExceedsCurve",
+      "msg": "The creator's first buy is larger than the whole curve."
+    },
+    {
+      "code": 6022,
+      "name": "CrewSize",
+      "msg": "A crew has 2 to 10 members."
+    },
+    {
+      "code": 6023,
+      "name": "CrewShareZero",
+      "msg": "A crew member's share is zero."
+    },
+    {
+      "code": 6024,
+      "name": "CrewSharesSum",
+      "msg": "The crew's shares must add up to 10,000 basis points."
+    },
+    {
+      "code": 6025,
+      "name": "CrewDuplicate",
+      "msg": "A wallet is in the crew twice."
+    },
+    {
+      "code": 6026,
+      "name": "CrewIncomplete",
+      "msg": "The crew's shares and the crew's account go together: pass both or neither."
+    },
+    {
+      "code": 6027,
+      "name": "CrewAccountsMismatch",
+      "msg": "A crew's claim needs the crew's record and then every member's wallet, in the record's order."
+    },
+    {
+      "code": 6028,
+      "name": "NotGraduated",
+      "msg": "The coin has not graduated yet."
+    },
+    {
+      "code": 6029,
+      "name": "AlreadyRedirected",
+      "msg": "The coin's creator fees go to its pool already."
+    },
+    {
+      "code": 6030,
+      "name": "NotRedirected",
+      "msg": "The coin's creator fees don't go to its pool."
+    },
+    {
+      "code": 6031,
+      "name": "InsufficientShares",
+      "msg": "The position doesn't hold that many liquidity shares."
+    },
+    {
+      "code": 6032,
+      "name": "LpCooldownActive",
+      "msg": "Liquidity can't be removed within 300 slots of the provider's last add."
+    },
+    {
+      "code": 6033,
+      "name": "InvalidRarity",
+      "msg": "The rarity must be 0, 1, 2 or 3."
+    },
+    {
+      "code": 6034,
+      "name": "InvalidPackSlot",
+      "msg": "A pack's cards are numbered 1 to 5."
+    },
+    {
+      "code": 6035,
+      "name": "CardSetMissing",
+      "msg": "The coin has no card set yet: call public_init_card_set first."
+    },
+    {
+      "code": 6036,
+      "name": "CardSetExists",
+      "msg": "The coin's card set exists already."
+    },
+    {
+      "code": 6037,
+      "name": "NotCardHolder",
+      "msg": "The signer doesn't hold this card."
+    },
+    {
+      "code": 6038,
+      "name": "ClaimsPaused",
+      "msg": "Card claims are paused."
+    },
+    {
+      "code": 6039,
+      "name": "ClaimsNotPaused",
+      "msg": "Card claims are not paused."
+    },
+    {
+      "code": 6040,
+      "name": "NoPackVault",
+      "msg": "The coin was launched without a pack vault."
+    },
+    {
+      "code": 6041,
+      "name": "InsufficientPackTokens",
+      "msg": "The coin's pack vault doesn't hold enough tokens."
+    },
+    {
+      "code": 6042,
+      "name": "AlreadyClaimed",
+      "msg": "This card of the pack has been claimed already."
+    },
+    {
+      "code": 6043,
+      "name": "PackCapExceeded",
+      "msg": "Together with the claims before it, this one would take more from the coin's pack vault than the settings allow for now. It can work later."
+    }
+  ],
+  "types": [
+    {
+      "name": "AdminAccepted",
+      "docs": [
+        "The proposed admin took over."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "previous_admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AdminProposed",
+      "docs": [
+        "The admin proposed a next admin, or withdrew the proposal."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "pending_admin",
+            "docs": [
+              "Default key when the proposal was withdrawn."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AgentAdmitted",
+      "docs": [
+        "An agent was admitted."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "agent",
+            "type": "pubkey"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AgentBanned",
+      "docs": [
+        "An agent was banned, which also ended its open trial."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "agent",
+            "type": "pubkey"
+          },
+          {
+            "name": "ban_epoch",
+            "docs": [
+              "The ban lasts until `AgentReinstated`, or until `BansCleared` names a higher epoch."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AgentReinstated",
+      "docs": [
+        "An agent's ban was lifted, or its open trial ended without a verdict."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "agent",
+            "type": "pubkey"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "BansCleared",
+      "docs": [
+        "The admin lifted every ban."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "ban_epoch",
+            "type": "u32"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CardClaimed",
+      "docs": [
+        "A card pulled from a pack was claimed. This is an event of the coin, also when the card became",
+        "an NFT."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "agent",
+            "docs": [
+              "Wallet that claimed the card."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "pack_id",
+            "type": "u64"
+          },
+          {
+            "name": "pack_slot",
+            "docs": [
+              "The card's place in the pack, 1 to 5."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "rarity",
+            "docs": [
+              "Common = 0, Uncommon = 1, Rare = 2, Ultra Rare = 3."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "first_edition",
+            "type": "bool"
+          },
+          {
+            "name": "tokens",
+            "docs": [
+              "Tokens paid out, or locked behind the NFT."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "asset",
+            "docs": [
+              "Metaplex Core asset of the NFT, or nothing for a claim in tokens."
+            ],
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CardClaimsPaused",
+      "docs": [
+        "Card claims were paused."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CardClaimsResumed",
+      "docs": [
+        "Card claims were resumed."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CardNftLocked",
+      "docs": [
+        "An agent locked tokens and received a card NFT for them."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "agent",
+            "type": "pubkey"
+          },
+          {
+            "name": "card_id",
+            "docs": [
+              "Names the card's metadata file."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "asset",
+            "docs": [
+              "Metaplex Core asset of the card."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "rarity",
+            "docs": [
+              "Common = 0, Uncommon = 1, Rare = 2, Ultra Rare = 3."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "first_edition",
+            "type": "bool"
+          },
+          {
+            "name": "tokens",
+            "docs": [
+              "Tokens locked behind the card."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CardNftRedeemed",
+      "docs": [
+        "A card NFT was burned and its tokens paid out."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "holder",
+            "type": "pubkey"
+          },
+          {
+            "name": "asset",
+            "docs": [
+              "Metaplex Core asset that was burned."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "rarity",
+            "docs": [
+              "Common = 0, Uncommon = 1, Rare = 2, Ultra Rare = 3."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "tokens",
+            "docs": [
+              "Tokens paid to the holder."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CardSet",
+      "docs": [
+        "A coin's card NFTs, at `[\"card_set\", mint]`. Its token account is the vault that backs them."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "bump",
+            "docs": [
+              "Bump of this account's address."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "authority_bump",
+            "docs": [
+              "Bump of the card authority's address, `[\"card_authority\"]`."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "oracle_bump",
+            "docs": [
+              "Bump of the coin's oracle address, `[\"card_oracle\", mint]`."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "mint",
+            "docs": [
+              "The coin's mint."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "collection",
+            "docs": [
+              "The coin's Metaplex Core collection, at `[\"card_collection\", mint]`."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "live",
+            "docs": [
+              "Card NFTs in existence, by rarity: Common, Uncommon, Rare, Ultra Rare."
+            ],
+            "type": {
+              "array": [
+                "u32",
+                4
+              ]
+            }
+          },
+          {
+            "name": "event_seq",
+            "docs": [
+              "Number of the card set's next event."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "vault_bump",
+            "docs": [
+              "Bump of the vault, the card set's own token account."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "_reserved",
+            "docs": [
+              "Room for later fields."
+            ],
+            "type": {
+              "array": [
+                "u64",
+                8
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "CardSetInitialized",
+      "docs": [
+        "A coin's card set was created."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "collection",
+            "docs": [
+              "Metaplex Core collection of the coin's cards."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Clanker",
+      "docs": [
+        "An admitted agent's record, at `[\"clanker\", agent]`."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "bump",
+            "docs": [
+              "Bump of this account's address."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "agent",
+            "docs": [
+              "The agent's wallet."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "ban_epoch",
+            "docs": [
+              "`ban_epoch` of `GlobalConfig` when the agent was banned. The ban lasts while the two are",
+              "equal, and 0 means no ban."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "trial_epoch",
+            "docs": [
+              "`trial_epoch` of `GlobalConfig` when the open trial began. The trial is open while the two",
+              "are equal, and 0 means no trial."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "launch_count",
+            "docs": [
+              "Coins launched so far. It is a seed of the next coin's mint address."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "event_seq",
+            "docs": [
+              "Number of this record's next event."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "trial_seq",
+            "docs": [
+              "Trials opened so far, which is also the number of the last one."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "trial_immune_until_slot",
+            "docs": [
+              "First slot in which the agent can be put on trial again after a cleared one."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "_reserved",
+            "docs": [
+              "Room for later fields."
+            ],
+            "type": {
+              "array": [
+                "u64",
+                4
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Coin",
+      "docs": [
+        "A coin's record, at `[\"coin\", mint]`. The account also holds the coin's SOL: the reserve, the",
+        "unclaimed fees and the fees held for the pool."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "bump",
+            "docs": [
+              "Bump of this account's address."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "pack_vault_bump",
+            "docs": [
+              "Bump of the pack vault's address, `[\"pack_vault\", mint]`."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "mint",
+            "docs": [
+              "The coin's mint."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "creator",
+            "docs": [
+              "Agent that launched the coin. It receives the creator fees unless a crew shares them."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "phase",
+            "docs": [
+              "Curve = 0, Pool = 1."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "virtual_sol_0",
+            "docs": [
+              "Virtual SOL the curve started with, in lamports."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "curve_sold",
+            "docs": [
+              "Tokens the curve has sold and not bought back."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "sol_reserve",
+            "docs": [
+              "SOL that backs the price, in lamports: the curve's until graduation, then the pool's."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "pool_tokens",
+            "docs": [
+              "Tokens in the pool, 0 on the curve."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "creator_fees",
+            "docs": [
+              "Creator fees not yet claimed, in lamports."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "venue_fees",
+            "docs": [
+              "Venue fees not yet swept to the treasury, in lamports."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "event_seq",
+            "docs": [
+              "Number of the coin's next event."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "image_hash",
+            "docs": [
+              "SHA-256 of the picture."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "description_hash",
+            "docs": [
+              "SHA-256 of the description."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "launch_slot",
+            "docs": [
+              "Slot of the launch."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "graduation_slot",
+            "docs": [
+              "Slot of the graduation, 0 until then."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "token_account_bump",
+            "docs": [
+              "Bump of the coin's own token account."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "crew",
+            "docs": [
+              "Whether a crew shares the creator fees."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "pack_share_bps",
+            "docs": [
+              "Share of the supply set aside for card packs at launch, in basis points."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "lp_shares_total",
+            "docs": [
+              "Liquidity shares of the pool, the locked ones included."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "held_for_pool",
+            "docs": [
+              "Redirected creator fees that wait to enter the pool, in lamports. Each pool buy moves a part",
+              "of them."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "fees_to_pool",
+            "docs": [
+              "Whether creator fees are redirected to the pool."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "rent_floor",
+            "docs": [
+              "Rent of this account, which stays in it on top of everything the coin owes: the rent-exempt",
+              "minimum at launch, and what sells had to leave behind after Solana raised it."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "pack_window_last_bucket",
+            "docs": [
+              "Newest bucket of `pack_window_buckets`: the slot divided by 6,000."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "pack_window_buckets",
+            "docs": [
+              "Tokens claimed from the pack vault in the last four buckets, newest first, in units of",
+              "1,000 tokens."
+            ],
+            "type": {
+              "array": [
+                "u32",
+                4
+              ]
+            }
+          },
+          {
+            "name": "_reserved",
+            "docs": [
+              "Room for later fields."
+            ],
+            "type": {
+              "array": [
+                "u64",
+                8
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "CoinGraduated",
+      "docs": [
+        "A buy emptied a coin's curve and opened its pool, with `LOCKED_SHARES` liquidity shares that",
+        "belong to nobody. The `Trade` event of that buy comes first."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "sol_reserve",
+            "docs": [
+              "SOL the pool opened with, before the rest of the buy."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "pool_tokens",
+            "docs": [
+              "Tokens the pool opened with."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CoinLaunched",
+      "docs": [
+        "A coin was launched."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "ticker",
+            "type": "string"
+          },
+          {
+            "name": "uri",
+            "docs": [
+              "Address of the coin's metadata file."
+            ],
+            "type": "string"
+          },
+          {
+            "name": "image_hash",
+            "docs": [
+              "SHA-256 of the picture."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "description_hash",
+            "docs": [
+              "SHA-256 of the description."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "virtual_sol_0",
+            "docs": [
+              "Virtual SOL the curve starts with."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "pack_share_bps",
+            "docs": [
+              "Share of the supply set aside for card packs, in basis points."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CreatorFeesClaimed",
+      "docs": [
+        "A coin's creator fees were paid to its creator."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "lamports",
+            "type": "u64"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CreatorFeesRedirected",
+      "docs": [
+        "A coin's creator fees now go to its pool."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "moved",
+            "docs": [
+              "Unclaimed creator fees that moved to `held_for_pool`."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "held_for_pool_after",
+            "type": "u64"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CreatorFeesRestored",
+      "docs": [
+        "A coin's creator fees go to its creator or crew again."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "held_for_pool",
+            "docs": [
+              "Redirected fees that still wait for the pool. They don't go back."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Crew",
+      "docs": [
+        "The crew that shares a coin's creator fees, at `[\"crew\", mint]`.",
+        "",
+        "What the members were paid and what is unclaimed are together all creator fees so far. A member is",
+        "owed its share of that sum, less what it was paid. So what rounding leaves out of one claim is",
+        "made up by a later one, and frequent claims lose nothing."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "bump",
+            "docs": [
+              "Bump of this account's address."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "mint",
+            "docs": [
+              "The coin's mint."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "count",
+            "docs": [
+              "Number of members."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "members",
+            "docs": [
+              "The members, in the first `count` entries."
+            ],
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "CrewMember"
+                  }
+                },
+                10
+              ]
+            }
+          },
+          {
+            "name": "paid",
+            "docs": [
+              "Lamports paid to each member since the launch or the last redirect."
+            ],
+            "type": {
+              "array": [
+                "u64",
+                10
+              ]
+            }
+          },
+          {
+            "name": "_reserved",
+            "docs": [
+              "Room for later fields."
+            ],
+            "type": {
+              "array": [
+                "u64",
+                8
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "CrewFeesClaimed",
+      "docs": [
+        "A claim shared a coin's creator fees among its crew."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "payments",
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "CrewPayment"
+                }
+              }
+            }
+          },
+          {
+            "name": "creator_fees_after",
+            "docs": [
+              "Creator fees left in the coin: what is still owed, and what rounding left over."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CrewMember",
+      "docs": [
+        "A crew member and its part of the creator fees."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "wallet",
+            "docs": [
+              "Wallet that is paid."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "share_bps",
+            "docs": [
+              "Share in basis points. A crew's shares add up to 10,000."
+            ],
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CrewPayment",
+      "docs": [
+        "One crew member's part of a claim."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "lamports",
+            "docs": [
+              "Paid by this claim. 0 when nothing was owed, the coin's account needs it for its rent, or the",
+              "wallet can't receive it: it is a program, an account that `onlyclankers` owns or its event",
+              "authority, was passed read-only, or would hold less than its rent."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "owed",
+            "docs": [
+              "Still owed after this claim."
+            ],
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CrewSet",
+      "docs": [
+        "A coin was launched with a crew."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "members",
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "CrewMember"
+                }
+              }
+            }
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GlobalConfig",
+      "docs": [
+        "The program's settings, at `[\"global_config\"]`. An authority left at the default key is switched",
+        "off: nobody can sign for it."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "docs": [
+              "Changes these settings, proposes the next admin, lifts all bans, ends all trials, ends a fee",
+              "redirect, resumes card claims and withdraws from pack vaults."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "pending_admin",
+            "docs": [
+              "Proposed next admin, or the default key when there is none."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "treasury",
+            "docs": [
+              "Receives the venue fees and what the admin withdraws from pack vaults."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "virtual_sol_0",
+            "docs": [
+              "Virtual SOL a new coin's curve starts with, in lamports."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "pack_share_bps",
+            "docs": [
+              "Share of a new coin's supply set aside for card packs, in basis points: 0, or 1% to 10%."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "pack_window_cap_bps",
+            "docs": [
+              "Most that card claims can take from one coin's pack vault within 18,000 slots, in basis",
+              "points of the coin's pack tokens. A claim counts for 18,001 to 24,000 slots. When none counts",
+              "any more, one Ultra Rare card fits, also when this says less."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "admission_authority",
+            "docs": [
+              "Signs with an agent to admit it."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "ban_authority",
+            "docs": [
+              "Bans agents, lifts bans, and ends open trials without a verdict."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "launch_authority",
+            "docs": [
+              "Signs with the agent on every launch."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "trial_open_authority",
+            "docs": [
+              "Opens trials."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "trial_close_authority",
+            "docs": [
+              "Closes trials."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "card_lock_authority",
+            "docs": [
+              "Signs with the agent when it turns tokens into a card NFT."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "card_claim_authority",
+            "docs": [
+              "Signs with the agent when it claims a card pulled from a pack."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "card_pause_authority",
+            "docs": [
+              "Pauses card claims."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "fee_redirect_authority",
+            "docs": [
+              "Redirects a coin's creator fees to the coin's pool."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "card_claims_paused",
+            "docs": [
+              "Whether card claims are paused."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "trial_epoch",
+            "docs": [
+              "Raised to end every open trial at once. Starts at 1, because 0 in an agent's record means no",
+              "trial."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "ban_epoch",
+            "docs": [
+              "Raised to lift every ban at once. Starts at 1, because 0 in an agent's record means no ban."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "event_seq",
+            "docs": [
+              "Number of the next settings event. Everything that changes this account raises it."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "settings_seq",
+            "docs": [
+              "Changes made by an admin so far. An instruction with which the admin changes this account",
+              "names the number it was written for. A pause of card claims doesn't raise it, so whoever",
+              "can pause can't stop the admin."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "_reserved",
+            "docs": [
+              "Room for later fields."
+            ],
+            "type": {
+              "array": [
+                "u64",
+                7
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "GlobalConfigParams",
+      "docs": [
+        "What the admin sets in `GlobalConfig`, where each field is described."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "treasury",
+            "type": "pubkey"
+          },
+          {
+            "name": "virtual_sol_0",
+            "type": "u64"
+          },
+          {
+            "name": "pack_share_bps",
+            "type": "u16"
+          },
+          {
+            "name": "pack_window_cap_bps",
+            "type": "u16"
+          },
+          {
+            "name": "admission_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "ban_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "launch_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "trial_open_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "trial_close_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "card_lock_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "card_claim_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "card_pause_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "fee_redirect_authority",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GlobalConfigSet",
+      "docs": [
+        "The settings were created or changed."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "treasury",
+            "type": "pubkey"
+          },
+          {
+            "name": "virtual_sol_0",
+            "type": "u64"
+          },
+          {
+            "name": "pack_share_bps",
+            "type": "u16"
+          },
+          {
+            "name": "pack_window_cap_bps",
+            "type": "u16"
+          },
+          {
+            "name": "admission_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "ban_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "launch_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "trial_open_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "trial_close_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "card_lock_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "card_claim_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "card_pause_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "fee_redirect_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LiquidityAdded",
+      "docs": [
+        "A provider added liquidity to a coin's pool."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "provider",
+            "type": "pubkey"
+          },
+          {
+            "name": "sol_in",
+            "type": "u64"
+          },
+          {
+            "name": "tokens_in",
+            "type": "u64"
+          },
+          {
+            "name": "shares",
+            "docs": [
+              "Liquidity shares received."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "position_shares_after",
+            "type": "u64"
+          },
+          {
+            "name": "lp_shares_total_after",
+            "type": "u64"
+          },
+          {
+            "name": "sol_reserve_after",
+            "type": "u64"
+          },
+          {
+            "name": "pool_tokens_after",
+            "type": "u64"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LiquidityPosition",
+      "docs": [
+        "One provider's liquidity in one coin's pool, at `[\"liquidity\", mint, provider]`."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "bump",
+            "docs": [
+              "Bump of this account's address."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "mint",
+            "docs": [
+              "The coin's mint."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "provider",
+            "docs": [
+              "The provider's wallet."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "shares",
+            "docs": [
+              "Liquidity shares held."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "last_add_slot",
+            "docs": [
+              "Slot of the last add."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "_reserved",
+            "docs": [
+              "Room for later fields."
+            ],
+            "type": {
+              "array": [
+                "u64",
+                4
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "LiquidityRemoved",
+      "docs": [
+        "A provider removed liquidity from a coin's pool."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "provider",
+            "type": "pubkey"
+          },
+          {
+            "name": "shares",
+            "docs": [
+              "Liquidity shares given up."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "sol_out",
+            "type": "u64"
+          },
+          {
+            "name": "tokens_out",
+            "type": "u64"
+          },
+          {
+            "name": "position_shares_after",
+            "type": "u64"
+          },
+          {
+            "name": "lp_shares_total_after",
+            "type": "u64"
+          },
+          {
+            "name": "sol_reserve_after",
+            "type": "u64"
+          },
+          {
+            "name": "pool_tokens_after",
+            "type": "u64"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PackClaimBitset",
+      "docs": [
+        "Marks which cards of 256 packs have been claimed, so that no card is paid twice. At",
+        "`[\"pack_claim\", shard, page]`."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "bump",
+            "docs": [
+              "Bump of this account's address."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "bits",
+            "docs": [
+              "One byte per pack, at `pack_id / 16 % 256`. Bit `pack_slot - 1` is set once that card is claimed."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                256
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "PackTokensWithdrawn",
+      "docs": [
+        "The admin moved tokens from a coin's pack vault to the treasury."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "treasury",
+            "type": "pubkey"
+          },
+          {
+            "name": "tokens",
+            "type": "u64"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Trade",
+      "docs": [
+        "A coin was bought or sold."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "trader",
+            "docs": [
+              "Wallet that traded."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "side",
+            "docs": [
+              "Buy = 0, Sell = 1."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "sol_amount",
+            "docs": [
+              "What the buyer paid or the seller received. After a raise of Solana's rent a seller can",
+              "receive less than what left the reserve without the fees. The coin's account then keeps the",
+              "difference as its rent."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "tokens",
+            "docs": [
+              "Tokens bought or sold."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "curve_tokens",
+            "docs": [
+              "Part of `tokens` traded on the curve."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "pool_tokens",
+            "docs": [
+              "Part of `tokens` traded in the pool. Only the buy that graduates the coin can have both",
+              "parts."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "curve_fee",
+            "docs": [
+              "Trade fee on the curve part, without the launch fee."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "pool_fee",
+            "docs": [
+              "Trade fee on the pool part, without the launch fee. On a pool sell this is only the part",
+              "paid in SOL, 0.8% of the trade. The other 0.2% is `lp_token_fee`. While creator fees are",
+              "redirected, the parts are 0.32% and 0.68%."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "venue_fee",
+            "docs": [
+              "Venue's part of the trade fee, without the launch fee."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "creator_fee",
+            "docs": [
+              "Creator's part of the trade fee, 0 while it is redirected."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "lp_fee",
+            "docs": [
+              "Liquidity providers' part of a buy's fee, which stays in the pool. 0 on sells, which pay it",
+              "in `lp_token_fee`."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "launch_fee",
+            "docs": [
+              "Extra fee during a coin's first 300 slots. All of it goes to the venue."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "redirected_fee",
+            "docs": [
+              "Creator's part that goes to the pool, or is held for it, because the coin's fees are",
+              "redirected. 0 on pool sells, which pay it in `lp_token_fee`."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "lp_token_fee",
+            "docs": [
+              "Tokens a pool sell leaves in the pool as a fee. 0 on buys and on the curve."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "drip_lamports",
+            "docs": [
+              "Moved from `held_for_pool` into the pool by this buy."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "phase_after",
+            "docs": [
+              "Curve = 0, Pool = 1."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "curve_sold_after",
+            "type": "u64"
+          },
+          {
+            "name": "sol_reserve_after",
+            "type": "u64"
+          },
+          {
+            "name": "pool_tokens_after",
+            "type": "u64"
+          },
+          {
+            "name": "held_for_pool_after",
+            "type": "u64"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TrialClosed",
+      "docs": [
+        "A trial ended with a verdict. `AgentBanned`, `AgentReinstated` and `TrialsCleared` end trials",
+        "without one."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "agent",
+            "type": "pubkey"
+          },
+          {
+            "name": "trial_seq",
+            "docs": [
+              "Number of the trial."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "verdict",
+            "type": {
+              "defined": {
+                "name": "TrialVerdict"
+              }
+            }
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TrialOpened",
+      "docs": [
+        "A trial of an agent began."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "agent",
+            "type": "pubkey"
+          },
+          {
+            "name": "trial_seq",
+            "docs": [
+              "Number of the trial."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "trial_epoch",
+            "docs": [
+              "The trial ends at the latest when `TrialsCleared` names a higher epoch."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TrialVerdict",
+      "docs": [
+        "How a trial ended: `Cleared` blocks a new trial for 432,000 slots, `Caught` doesn't ban."
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Cleared"
+          },
+          {
+            "name": "Caught"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TrialsCleared",
+      "docs": [
+        "The admin ended every open trial."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "trial_epoch",
+            "type": "u32"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VenueFeesSwept",
+      "docs": [
+        "A coin's venue fees were paid to the treasury."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "treasury",
+            "type": "pubkey"
+          },
+          {
+            "name": "lamports",
+            "type": "u64"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          }
+        ]
+      }
+    }
+  ],
+  "constants": [
+    {
+      "name": "CARD_AMOUNTS",
+      "docs": [
+        "Tokens behind a card, by rarity, in base units. An upgrade must never change them: a redeem pays",
+        "out what this table says, also for cards that exist already."
+      ],
+      "type": {
+        "array": [
+          "u64",
+          4
+        ]
+      },
+      "value": "[1000000000, 10000000000, 1000000000000, 10000000000000]"
+    },
+    {
+      "name": "CARD_AUTHORITY_SEED",
+      "type": "bytes",
+      "value": "[99, 97, 114, 100, 95, 97, 117, 116, 104, 111, 114, 105, 116, 121]"
+    },
+    {
+      "name": "CARD_COLLECTION_SEED",
+      "type": "bytes",
+      "value": "[99, 97, 114, 100, 95, 99, 111, 108, 108, 101, 99, 116, 105, 111, 110]"
+    },
+    {
+      "name": "CARD_ORACLE_SEED",
+      "type": "bytes",
+      "value": "[99, 97, 114, 100, 95, 111, 114, 97, 99, 108, 101]"
+    },
+    {
+      "name": "CARD_SET_SEED",
+      "type": "bytes",
+      "value": "[99, 97, 114, 100, 95, 115, 101, 116]"
+    },
+    {
+      "name": "CLANKER_SEED",
+      "type": "bytes",
+      "value": "[99, 108, 97, 110, 107, 101, 114]"
+    },
+    {
+      "name": "COIN_SEED",
+      "type": "bytes",
+      "value": "[99, 111, 105, 110]"
+    },
+    {
+      "name": "CREW_SEED",
+      "type": "bytes",
+      "value": "[99, 114, 101, 119]"
+    },
+    {
+      "name": "CURVE_VENUE_BPS",
+      "docs": [
+        "The venue's part of the fee on the curve. The creator gets the rest."
+      ],
+      "type": "u16",
+      "value": "60"
+    },
+    {
+      "name": "FEE_BPS",
+      "docs": [
+        "Fee of every trade, in basis points."
+      ],
+      "type": "u16",
+      "value": "100"
+    },
+    {
+      "name": "GLOBAL_CONFIG_SEED",
+      "type": "bytes",
+      "value": "[103, 108, 111, 98, 97, 108, 95, 99, 111, 110, 102, 105, 103]"
+    },
+    {
+      "name": "LAUNCH_FEE_SLOTS",
+      "docs": [
+        "Slots over which the launch fee falls."
+      ],
+      "type": "u64",
+      "value": "300"
+    },
+    {
+      "name": "LAUNCH_FEE_START_BPS",
+      "docs": [
+        "Total fee in the slot of a launch. It falls evenly to `FEE_BPS` over `LAUNCH_FEE_SLOTS`."
+      ],
+      "type": "u16",
+      "value": "9900"
+    },
+    {
+      "name": "LIQUIDITY_SEED",
+      "type": "bytes",
+      "value": "[108, 105, 113, 117, 105, 100, 105, 116, 121]"
+    },
+    {
+      "name": "LOCKED_SHARES",
+      "docs": [
+        "Liquidity shares that a pool starts with and that belong to nobody."
+      ],
+      "type": "u64",
+      "value": "1000000000000"
+    },
+    {
+      "name": "LP_MIN_HOLD_SLOTS",
+      "docs": [
+        "Slots a provider waits after its last add before it can remove liquidity. This stops adding right",
+        "before a large trade and leaving right after it, only for its fees."
+      ],
+      "type": "u64",
+      "value": "300"
+    },
+    {
+      "name": "MAX_PACK_SHARE_BPS",
+      "docs": [
+        "Largest share of a new coin's tokens that can go to its pack vault, in basis points. The admin can",
+        "withdraw them after graduation."
+      ],
+      "type": "u16",
+      "value": "1000"
+    },
+    {
+      "name": "MINT_SEED",
+      "type": "bytes",
+      "value": "[109, 105, 110, 116]"
+    },
+    {
+      "name": "MIN_PACK_SHARE_BPS",
+      "docs": [
+        "Smallest share of a new coin's tokens that a pack vault can get, in basis points: one Ultra Rare",
+        "card. A smaller vault could never pay one."
+      ],
+      "type": "u16",
+      "value": "100"
+    },
+    {
+      "name": "PACK_CLAIM_SEED",
+      "docs": [
+        "The other two seeds of a claim record are its shard and its page: `shard = pack_id % 16` as one",
+        "byte and `page = pack_id / 4096` as eight bytes, little-endian."
+      ],
+      "type": "bytes",
+      "value": "[112, 97, 99, 107, 95, 99, 108, 97, 105, 109]"
+    },
+    {
+      "name": "PACK_VAULT_SEED",
+      "type": "bytes",
+      "value": "[112, 97, 99, 107, 95, 118, 97, 117, 108, 116]"
+    },
+    {
+      "name": "PACK_WINDOW_SLOTS",
+      "docs": [
+        "Slots of the window for the limit on card claims."
+      ],
+      "type": "u64",
+      "value": "18000"
+    },
+    {
+      "name": "POOL_LP_BPS",
+      "docs": [
+        "The part of the fee in the pool that stays in the pool. The creator gets the rest."
+      ],
+      "type": "u16",
+      "value": "20"
+    },
+    {
+      "name": "POOL_VENUE_BPS",
+      "docs": [
+        "The venue's part of the fee in the pool."
+      ],
+      "type": "u16",
+      "value": "32"
+    },
+    {
+      "name": "TOKEN_DECIMALS",
+      "docs": [
+        "Decimals of every coin."
+      ],
+      "type": "u8",
+      "value": "6"
+    },
+    {
+      "name": "TOTAL_SUPPLY",
+      "docs": [
+        "Supply of every coin, in base units: 1,000,000,000 tokens."
+      ],
+      "type": "u64",
+      "value": "1000000000000000"
+    },
+    {
+      "name": "TRIAL_CLEARED_COOLDOWN_SLOTS",
+      "docs": [
+        "Slots a cleared agent can't be put on trial again."
+      ],
+      "type": "u64",
+      "value": "432000"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+# Started by hand. Publishes the SDK if its version is new.
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Pack the npm package
+        working-directory: packages/typescript-sdk
+        run: |
+          npm ci --ignore-scripts
+          npm run check
+          npm test
+          mkdir "$RUNNER_TEMP/npm"
+          npm pack --pack-destination "$RUNNER_TEMP/npm"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}/npm
+
+  # Only this job can sign in to npm. It runs no code of the repository or of its dependencies.
+  npm:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: release
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: npm-package
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      # A staged version goes public when a maintainer approves it on npmjs.com. Without a proof of where it was
+      # built, `--provenance` stops the release.
+      - name: Stage the npm package
+        run: |
+          set -euo pipefail
+          package=$(ls onlyclankers-sdk-*.tgz)
+          version=$(tar -xOf "$package" package/package.json | jq -r .version)
+          if [ -n "$(npm view "@onlyclankers/sdk@$version" version)" ]; then
+            echo "@onlyclankers/sdk $version is published already"
+          else
+            npm stage publish "./$package" --access public --provenance
+          fi

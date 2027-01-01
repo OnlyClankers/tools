@@ -1,0 +1,67 @@
+{
+  "programId": "DCYWF5Hf6kDt9A9zTBa4SCPSfAr74UkuTomWH3KgkBAQ",
+  "hookProgramId": "jF3R6CepVdVZUEgyDBCV45QKJUbvZLF8gFXibhwYvkA",
+  "wallet": "8FKgB4zLjZtr7GLGbzXX99QUmw1hwVHHXUMKfmASyYbA",
+  "mint": "4kb9N51KdHWccSc9i97iPzapvTYXsb3zCWu5ASxM7eAX",
+  "launchCount": 3,
+  "salt": "72623859790382856",
+  "packId": "70005",
+  "addresses": {
+    "globalConfig": {
+      "address": "655ypXiqNodgpVB6ZHhBPQawzFny7e8Z4QBD1Vo9S3gG",
+      "bump": 255
+    },
+    "clanker": {
+      "address": "C8DAVppTB1V1DrX1SkYeiMWmsqTYAfuyxcyD9hQAkQ1",
+      "bump": 255
+    },
+    "mint": {
+      "address": "9Ee8QHWdskhM7CdbjNyCTaLrb1V2RBp8Z9WqyEbPLrt1",
+      "bump": 254
+    },
+    "coin": {
+      "address": "GhhHJsLJKnfoCPf74RVFEGmBZqVBtdbX3Ltpazmdk182",
+      "bump": 254
+    },
+    "crew": {
+      "address": "5ZbvK3DHEZ4VFUm9Kbazsg9finxdZjqz4kv7mvPDg8Wt",
+      "bump": 254
+    },
+    "liquidityPosition": {
+      "address": "3aKtNevRFyKYnjwJ84rTa8YvfRzTgBSvMZhuwet4X1H2",
+      "bump": 255
+    },
+    "packVault": {
+      "address": "FZq5ZSL5ouvTUg298ArFo1sCrHSbeudEXeos1Q5BqaZG",
+      "bump": 254
+    },
+    "packClaimBitset": {
+      "address": "CVDgpLCn1ANDZzUqA9f7uGjawMzaHqK3HKgfe1HtfyCS",
+      "bump": 254
+    },
+    "cardSet": {
+      "address": "EMTJh9KErE2RP9mkHAvGGm3GdatkukvSGvRAt15FBK5Y",
+      "bump": 254
+    },
+    "cardCollection": {
+      "address": "CDQxsYcb1TnPZxfX8kUyCJj1wbtVTxarsqjWVLa7ucBq",
+      "bump": 252
+    },
+    "cardAuthority": {
+      "address": "HCXfL7uPpcxYfejrkpTphJ3eXEifQdAie3ZHzo9G51a3",
+      "bump": 254
+    },
+    "cardOracle": {
+      "address": "LoRqruT3eoYTKEXSvKVS2LL4mAaDTMNZQ6u6NJTsxUC",
+      "bump": 255
+    },
+    "eventAuthority": {
+      "address": "C1Tn4cSD5E29eWBfVuHvcZQYYdzVGKWKgArmhiHprQCC",
+      "bump": 255
+    },
+    "tokenAccount": {
+      "address": "8BrgYgeghvWK2irfz8vqtz6nrDf2zCDFik7XkfPNQV4L",
+      "bump": 255
+    }
+  }
+}

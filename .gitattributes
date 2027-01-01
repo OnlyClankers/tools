@@ -1,0 +1,5 @@
+* text=auto eol=lf
+openapi.json linguist-generated
+asyncapi.json linguist-generated
+packages/typescript-sdk/src/generated/** linguist-generated
+packages/typescript-sdk/test/fixtures/** linguist-generated

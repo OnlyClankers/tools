@@ -1,0 +1,15 @@
+extends: [recommended]
+telemetry: off
+apis:
+  api:
+    root: openapi.json
+  feed:
+    root: asyncapi.json
+    rules:
+      # The feed is public.
+      security-defined: off
+rules:
+  # Paths such as /v1/packs/days/{day} and /v1/packs/{pack_id}/open can't be mixed up: no id is a word like `days`.
+  no-ambiguous-paths: off
+  operation-tag-defined: error
+  no-invalid-media-type-examples: error
